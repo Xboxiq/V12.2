@@ -36,6 +36,21 @@
       --shadow-sm:       0 1px 8px rgba(0,0,0,0.35);
       --shadow-md:       0 4px 24px rgba(0,0,0,0.5);
       --shadow-accent:   0 0 24px rgba(102, 252, 241, 0.18);
+
+      /* ── Quantum Leap v12.2 — Neo-Glassmorphism palette ── */
+      --glass-bg:        linear-gradient(140deg, rgba(21,25,41,0.72) 0%, rgba(14,18,32,0.55) 45%, rgba(28,34,53,0.78) 100%);
+      --glass-border:    1px solid rgba(148, 197, 255, 0.08);
+      --glass-blur:      saturate(160%) blur(18px);
+      --glass-shine:     linear-gradient(135deg, rgba(255,255,255,0.06), rgba(255,255,255,0) 40%);
+      --deep-gradient:   radial-gradient(1200px 520px at 12% -10%, rgba(102,252,241,0.10), transparent 55%),
+                         radial-gradient(900px 500px at 95% 110%, rgba(139,92,246,0.10), transparent 50%),
+                         radial-gradient(700px 400px at 60% 50%, rgba(6,182,212,0.06), transparent 60%);
+      --glow-accent:     0 0 0 1px rgba(102,252,241,0.18), 0 10px 40px -10px rgba(102,252,241,0.28), 0 2px 14px rgba(0,0,0,0.45);
+      --glow-violet:     0 0 0 1px rgba(139,92,246,0.22), 0 10px 40px -10px rgba(139,92,246,0.30);
+      --glow-amber:      0 0 0 1px rgba(245,158,11,0.22), 0 10px 40px -10px rgba(245,158,11,0.30);
+      --font-weight-display: 900;
+      --font-weight-body:    400;
+      --line-height-read:    1.85;
     }
 
     /* ============================================================
@@ -60,6 +75,261 @@
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
     }
+
+    /* ============================================================
+       QUANTUM LEAP v12.2 — Neo-Glassmorphism Foundation
+       (additive utilities — do not override existing rules)
+    ============================================================ */
+
+    /* Deep ambient gradient painted *behind* every page */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background: var(--deep-gradient);
+      opacity: 0.9;
+      animation: qlAmbientDrift 24s ease-in-out infinite alternate;
+    }
+
+    @keyframes qlAmbientDrift {
+      0%   { transform: translate3d(0, 0, 0) scale(1);    opacity: 0.85; }
+      50%  { transform: translate3d(-10px, 6px, 0) scale(1.03); opacity: 1; }
+      100% { transform: translate3d(12px, -8px, 0) scale(1.02); opacity: 0.9; }
+    }
+
+    /* Keep interactive shell above ambient gradient */
+    #app, #smart-footer { position: relative; z-index: 1; }
+
+    /* ── Typography refinements (Cairo 900 display / 400 body) ── */
+    h1, h2, .page-header h1, .psych-section-title {
+      font-weight: var(--font-weight-display);
+      letter-spacing: -0.3px;
+    }
+    .page-header p, .psych-info-text, .obj-section-text, .sim-card-desc {
+      font-weight: var(--font-weight-body);
+      line-height: var(--line-height-read);
+    }
+
+    /* ── Frosted-glass surface utility ── */
+    .ql-glass {
+      background: var(--glass-bg);
+      border: var(--glass-border);
+      border-radius: var(--radius-lg);
+      -webkit-backdrop-filter: var(--glass-blur);
+      backdrop-filter: var(--glass-blur);
+      box-shadow: 0 30px 60px -30px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.04);
+      position: relative;
+      overflow: hidden;
+    }
+    .ql-glass::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--glass-shine);
+      pointer-events: none;
+      mix-blend-mode: screen;
+      opacity: 0.65;
+    }
+    .ql-glass::after {
+      content: '';
+      position: absolute;
+      inset: -1px;
+      border-radius: inherit;
+      padding: 1px;
+      background: linear-gradient(135deg, rgba(102,252,241,0.25), rgba(139,92,246,0.0) 40%, rgba(236,72,153,0.18));
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+              mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+              mask-composite: exclude;
+      pointer-events: none;
+      opacity: 0.7;
+    }
+
+    /* ── Micro-interactions: float + glow pulse on hover ── */
+    .ql-float {
+      transition:
+        transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1),
+        box-shadow 0.45s cubic-bezier(0.2, 0.7, 0.2, 1),
+        border-color 0.3s ease;
+    }
+    .ql-float:hover {
+      transform: translateY(-6px) scale(1.01);
+      box-shadow: var(--glow-accent);
+    }
+    @keyframes qlGlowPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(102,252,241,0.35); }
+      50%      { box-shadow: 0 0 0 10px rgba(102,252,241,0); }
+    }
+    .ql-pulse { animation: qlGlowPulse 2.4s ease-in-out infinite; }
+
+    /* ── Geometric grid for new content sections ── */
+    .ql-geo-grid {
+      display: grid;
+      gap: 18px;
+      grid-template-columns: repeat(12, 1fr);
+    }
+    .ql-geo-grid > .span-4  { grid-column: span 4; }
+    .ql-geo-grid > .span-5  { grid-column: span 5; }
+    .ql-geo-grid > .span-6  { grid-column: span 6; }
+    .ql-geo-grid > .span-7  { grid-column: span 7; }
+    .ql-geo-grid > .span-8  { grid-column: span 8; }
+    .ql-geo-grid > .span-12 { grid-column: span 12; }
+    @media (max-width: 980px) {
+      .ql-geo-grid > [class*="span-"] { grid-column: span 12; }
+    }
+
+    /* ── Section eyebrow (scientific label for each module) ── */
+    .ql-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+      padding: 6px 10px;
+      border-radius: 99px;
+      background: linear-gradient(135deg, rgba(102,252,241,0.14), rgba(139,92,246,0.12));
+      border: 1px solid rgba(102,252,241,0.22);
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+    .ql-eyebrow .dot {
+      width: 6px; height: 6px; border-radius: 99px;
+      background: var(--accent); box-shadow: 0 0 8px var(--accent);
+      animation: qlGlowPulse 2s ease-in-out infinite;
+    }
+
+    /* ── Cognitive Core block ── */
+    .ql-cognitive {
+      margin-top: 22px;
+      padding: 22px 24px;
+      border-radius: var(--radius-lg);
+      background:
+        linear-gradient(140deg, rgba(14,18,32,0.85), rgba(21,25,41,0.75)),
+        radial-gradient(500px 240px at 90% -20%, rgba(102,252,241,0.12), transparent 60%),
+        radial-gradient(400px 220px at -10% 120%, rgba(139,92,246,0.14), transparent 60%);
+      border: 1px solid rgba(102,252,241,0.18);
+      box-shadow: 0 18px 50px -24px rgba(0,0,0,0.65), inset 0 1px 0 rgba(255,255,255,0.04);
+      position: relative;
+      overflow: hidden;
+    }
+    .ql-cognitive::before {
+      content: '';
+      position: absolute;
+      inset: -40% 55% auto auto;
+      width: 260px; height: 260px;
+      background: radial-gradient(closest-side, rgba(102,252,241,0.22), transparent 70%);
+      filter: blur(10px);
+      pointer-events: none;
+    }
+    .ql-cognitive h3 {
+      font-size: 15px;
+      font-weight: 900;
+      color: var(--text);
+      margin-bottom: 4px;
+      letter-spacing: -0.2px;
+    }
+    .ql-cognitive .ql-cog-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+    .ql-cog-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    @media (max-width: 980px) { .ql-cog-grid { grid-template-columns: 1fr; } }
+    .ql-cog-cell {
+      padding: 14px 16px;
+      background: rgba(10, 13, 24, 0.55);
+      border: 1px solid rgba(148, 197, 255, 0.08);
+      border-radius: var(--radius-md);
+      position: relative;
+      transition: border-color .3s ease, transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s ease;
+    }
+    .ql-cog-cell:hover {
+      transform: translateY(-3px);
+      border-color: rgba(102,252,241,0.35);
+      box-shadow: 0 10px 30px -14px rgba(102,252,241,0.45);
+    }
+    .ql-cog-tag {
+      font-size: 10px; font-weight: 800; letter-spacing: 1.4px; text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    .ql-cog-title {
+      font-size: 12.5px; font-weight: 800; color: var(--text); margin-bottom: 6px;
+    }
+    .ql-cog-body { font-size: 12px; color: var(--text-muted); line-height: 1.75; }
+
+    /* ── Active Recall Challenge (reveal on click) ── */
+    .ql-recall {
+      margin-top: 10px;
+      border: 1px dashed rgba(102,252,241,0.28);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      background: rgba(102,252,241,0.03);
+      cursor: pointer;
+      transition: all .25s ease;
+    }
+    .ql-recall:hover { background: rgba(102,252,241,0.07); border-style: solid; }
+    .ql-recall .ql-recall-q {
+      font-size: 11.5px; font-weight: 800; color: var(--accent); margin-bottom: 4px; letter-spacing: 0.3px;
+    }
+    .ql-recall .ql-recall-a {
+      font-size: 12px; color: var(--text); line-height: 1.75;
+      max-height: 0; overflow: hidden;
+      transition: max-height .35s ease, margin-top .35s ease;
+    }
+    .ql-recall.open .ql-recall-a { max-height: 400px; margin-top: 8px; }
+    .ql-recall .ql-recall-hint {
+      font-size: 10.5px; color: var(--text-faint);
+      display: block;
+    }
+    .ql-recall.open .ql-recall-hint { display: none; }
+
+    /* ── Dilemma card (Scenario Lab expansion) ── */
+    .ql-dilemma {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 12px;
+    }
+    @media (max-width: 860px) { .ql-dilemma { grid-template-columns: 1fr; } }
+    .ql-dilemma-opt {
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: rgba(14,18,32,0.6);
+      position: relative;
+      transition: all .3s ease;
+    }
+    .ql-dilemma-opt:hover { transform: translateY(-3px); }
+    .ql-dilemma-opt .lvl {
+      font-size: 10px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase;
+      padding: 3px 8px; border-radius: 99px; display: inline-block; margin-bottom: 8px;
+    }
+    .ql-dilemma-opt.good   { border-color: rgba(34,197,94,0.25); }
+    .ql-dilemma-opt.good .lvl   { background: rgba(34,197,94,0.14); color:#22C55E; }
+    .ql-dilemma-opt.pro    { border-color: rgba(102,252,241,0.32); box-shadow: var(--glow-accent); }
+    .ql-dilemma-opt.pro .lvl    { background: rgba(102,252,241,0.14); color: var(--accent); }
+    .ql-dilemma-opt.bad    { border-color: rgba(239,68,68,0.28); }
+    .ql-dilemma-opt.bad .lvl    { background: rgba(239,68,68,0.12); color:#EF4444; }
+    .ql-dilemma-opt .hd { font-size: 12.5px; font-weight: 800; color: var(--text); margin-bottom: 6px; }
+    .ql-dilemma-opt .bd { font-size: 12px; color: var(--text-muted); line-height: 1.75; }
+
+    /* ── Accent variant: violet glow (used in Programming section) ── */
+    .ql-accent-violet.ql-float:hover { box-shadow: var(--glow-violet); }
+    .ql-accent-amber.ql-float:hover  { box-shadow: var(--glow-amber);  }
+
+    /* ============================================================
+       END Quantum Leap v12.2 additions
+    ============================================================ */
+
 
     /* Scrollbars */
     ::-webkit-scrollbar { width: 5px; height: 5px; }
@@ -4770,6 +5040,247 @@
         </table>
       </div>
 
+      <!-- ═══════════════════════════════════════════════════════════
+           QUANTUM LEAP v12.2 — Elite Sales Expansion
+           (Cialdini · SPIN · Chris Voss / FBI · CBT Integration)
+      ═══════════════════════════════════════════════════════════ -->
+
+      <!-- BLOCK Z1: FBI Negotiation — Chris Voss -->
+      <div style="margin:28px 0 14px;">
+        <span class="ql-eyebrow"><span class="dot"></span>MODULE · FBI NEGOTIATION</span>
+        <div style="font-size:20px;font-weight:900;color:var(--text);letter-spacing:-0.3px;">ELITE BLOCK — تفاوض كضابط رهائن (Chris Voss)</div>
+        <div style="font-size:12.5px;color:var(--text-muted);line-height:1.85;max-width:780px;"><em>Never Split the Difference · 2016</em> — الأدوات التي تُفاوض بها FBI في أزمات الرهائن — تعمل حرفياً في البيع الميداني.</div>
+      </div>
+
+      <div class="ql-geo-grid" style="margin-bottom:28px;">
+
+        <div class="ql-glass ql-float span-6" style="padding:22px 24px;">
+          <div style="font-size:11px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:var(--accent);margin-bottom:8px;">🎙️ Tactical Empathy</div>
+          <div style="font-size:14px;font-weight:800;color:var(--text);margin-bottom:8px;">«يبدو أن…» · Labeling</div>
+          <div style="font-size:12.5px;color:var(--text-muted);line-height:1.85;">سمِّ المشاعر التي يُحاول العميل إخفاءها: <em>«يبدو أن السعر قلقك الحقيقي»</em>، <em>«يبدو أنك جرّبت حلاً سابقاً وخيّب ظنك»</em>. التسمية تُنزع فتيل العاطفة — وتُظهر أنك تفهم دون أن تُوافق.</div>
+          <div class="ql-recall" onclick="this.classList.toggle('open')">
+            <div class="ql-recall-q">⚡ Active Recall</div>
+            <span class="ql-recall-hint">ما الفرق بين Empathy و Sympathy في البيع؟</span>
+            <div class="ql-recall-a"><strong style="color:var(--accent);">Sympathy</strong> = «مسكين، أنا حزين لأجلك» (يُضعفك). <strong style="color:var(--accent);">Tactical Empathy</strong> = «أفهم وجهة نظرك دون أن أتبناها» (يُقوّيك ويُقوّي العلاقة). Voss يسمّيها «التعاطف دون التنازل».</div>
+          </div>
+        </div>
+
+        <div class="ql-glass ql-float ql-accent-violet span-6" style="padding:22px 24px;">
+          <div style="font-size:11px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:#8B5CF6;margin-bottom:8px;">🪞 The Mirror</div>
+          <div style="font-size:14px;font-weight:800;color:var(--text);margin-bottom:8px;">كرّر آخر 3 كلمات — بنبرة تساؤل</div>
+          <div style="font-size:12.5px;color:var(--text-muted);line-height:1.85;">العميل: «السعر مرتفع جداً لميزانيتنا.» أنت: «لميزانيتكم؟» — الصمت بعدها يُجبره على التفصيل. 90% من الحالات يكشف السبب الحقيقي. تقنية بسيطة — وتُعطي ذهباً تفاوضياً.</div>
+        </div>
+
+        <div class="ql-glass ql-float span-6" style="padding:22px 24px;">
+          <div style="font-size:11px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:#22C55E;margin-bottom:8px;">🎯 «لا» أقوى من «نعم»</div>
+          <div style="font-size:14px;font-weight:800;color:var(--text);margin-bottom:8px;">Get to «No» — عكس الحدس</div>
+          <div style="font-size:12.5px;color:var(--text-muted);line-height:1.85;">اسأل أسئلة تسمح للعميل بقول «لا» بأمان. «هل من السخيف أن نجلس 15 دقيقة؟» — «لا» تُشعره بالتحكم، و«لا» تفتح الحوار لا تُغلقه. «نعم» المبكرة غالباً زائفة (من الأدب).</div>
+        </div>
+
+        <div class="ql-glass ql-float ql-accent-amber span-6" style="padding:22px 24px;">
+          <div style="font-size:11px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:#F59E0B;margin-bottom:8px;">🔑 «That's Right»</div>
+          <div style="font-size:14px;font-weight:800;color:var(--text);margin-bottom:8px;">اللحظة التي يتبنّى فيها العميل حلّك</div>
+          <div style="font-size:12.5px;color:var(--text-muted);line-height:1.85;">اصنع summary دقيقاً جداً لألم العميل حتى يقول «هذا بالضبط ما أقصده». هذه ليست موافقة — هذا تحوّل نفسي. العميل الآن يُؤمن أنك فهمته حقاً، وأصبح <em>مستعداً</em> لقبول الحل. <strong style="color:var(--text);">لا تقلها أنت — اجعله يقولها.</strong></div>
+        </div>
+
+        <div class="ql-glass ql-float span-12" style="padding:22px 24px;">
+          <div style="font-size:11px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:#06B6D4;margin-bottom:8px;">🧭 Calibrated Questions — الأسئلة المُعايَرة</div>
+          <div style="font-size:12.5px;color:var(--text-muted);line-height:1.85;margin-bottom:12px;">ابدأ بـ «How» و«What» — تجنّب «Why» (تُثير الدفاع). اجعل العميل يحلّ مشكلتك.</div>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;">
+            <div style="padding:12px 14px;background:rgba(6,182,212,0.06);border:1px solid rgba(6,182,212,0.2);border-radius:var(--radius-sm);">
+              <div style="font-size:11px;font-weight:800;color:#06B6D4;margin-bottom:4px;">عند الرفض</div>
+              <div style="font-size:12px;color:var(--text-muted);line-height:1.8;">«كيف أقدر أجعل هذا يعمل لكم؟»<br>— يُحوّل الرفض إلى brainstorming مشترك.</div>
+            </div>
+            <div style="padding:12px 14px;background:rgba(6,182,212,0.06);border:1px solid rgba(6,182,212,0.2);border-radius:var(--radius-sm);">
+              <div style="font-size:11px;font-weight:800;color:#06B6D4;margin-bottom:4px;">عند اعتراض السعر</div>
+              <div style="font-size:12px;color:var(--text-muted);line-height:1.8;">«كيف تقيّمون مقابل الفائدة التي نُقدّمها؟»<br>— يُجبره على تبرير رفضه بنفسه.</div>
+            </div>
+            <div style="padding:12px 14px;background:rgba(6,182,212,0.06);border:1px solid rgba(6,182,212,0.2);border-radius:var(--radius-sm);">
+              <div style="font-size:11px;font-weight:800;color:#06B6D4;margin-bottom:4px;">عند التردد</div>
+              <div style="font-size:12px;color:var(--text-muted);line-height:1.8;">«ما الذي يمنعنا من البدء الأسبوع القادم؟»<br>— يكشف العقبة الحقيقية دون ضغط.</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- BLOCK Z2: SPIN Deep — Advanced Sales Questions -->
+      <div style="margin:28px 0 14px;">
+        <span class="ql-eyebrow"><span class="dot"></span>MODULE · SPIN SELLING — ADVANCED</span>
+        <div style="font-size:20px;font-weight:900;color:var(--text);letter-spacing:-0.3px;">ELITE BLOCK — SPIN المتقدم · Neil Rackham · 35,000 مكالمة مُحلّلة</div>
+        <div style="font-size:12.5px;color:var(--text-muted);line-height:1.85;max-width:780px;">القاعدة: <strong style="color:var(--text);">Implication Questions</strong> هي السلاح السرّي — معظم البائعين لا يستخدمونها. وهي ما يُميّز 4% الأعلى أداءً.</div>
+      </div>
+
+      <div class="ql-glass" style="padding:22px 26px;margin-bottom:28px;">
+        <div class="ql-geo-grid">
+          <div class="span-6" style="padding:16px 18px;background:rgba(10,13,24,0.5);border:1px solid rgba(102,252,241,0.15);border-radius:var(--radius-md);">
+            <div style="font-size:11px;font-weight:800;letter-spacing:1.5px;color:var(--accent);margin-bottom:6px;">S · SITUATION</div>
+            <div style="font-size:12.5px;color:var(--text-muted);line-height:1.85;"><strong style="color:var(--text);">الفخ:</strong> التكرار. إذا كنت تستطيع إيجاد الإجابة في LinkedIn — لا تسألها. استخدم أقل ما يمكن واكتفِ بما هو ضروري لفهم السياق.</div>
+          </div>
+          <div class="span-6" style="padding:16px 18px;background:rgba(10,13,24,0.5);border:1px solid rgba(139,92,246,0.15);border-radius:var(--radius-md);">
+            <div style="font-size:11px;font-weight:800;letter-spacing:1.5px;color:#8B5CF6;margin-bottom:6px;">P · PROBLEM</div>
+            <div style="font-size:12.5px;color:var(--text-muted);line-height:1.85;">«ما الصعوبات التي تواجهونها مع النظام الحالي؟» — لا تقترح مشكلة؛ دعهُ يسميها. الألم الذي يُسمّيه بنفسه أقوى 10x من الذي تُسمّيه أنت.</div>
+          </div>
+          <div class="span-12" style="padding:18px 20px;background:linear-gradient(135deg,rgba(245,158,11,0.08),rgba(239,68,68,0.06));border:1px solid rgba(245,158,11,0.25);border-radius:var(--radius-md);">
+            <div style="font-size:11px;font-weight:800;letter-spacing:1.5px;color:#F59E0B;margin-bottom:6px;">I · IMPLICATION — السلاح السرّي</div>
+            <div style="font-size:12.5px;color:var(--text-muted);line-height:1.85;margin-bottom:10px;">تحويل المشكلة الصغيرة (يسهل تجاهلها) إلى ألم مركّب (مستحيل تجاهله). رحلة من «عندي صداع بسيط» إلى «أدرك أني قد أُصاب».</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+              <div style="padding:10px 12px;background:rgba(239,68,68,0.06);border-right:3px solid #EF4444;border-radius:var(--radius-sm);"><div style="font-size:11px;color:#EF4444;font-weight:800;margin-bottom:2px;">ضعيف</div><div style="font-size:12px;color:var(--text-muted);">«النظام القديم بطيء، صح؟»</div></div>
+              <div style="padding:10px 12px;background:rgba(34,197,94,0.06);border-right:3px solid #22C55E;border-radius:var(--radius-sm);"><div style="font-size:11px;color:#22C55E;font-weight:800;margin-bottom:2px;">احترافي</div><div style="font-size:12px;color:var(--text-muted);">«حين يُعطّل الفريق نصف ساعة يومياً — كم فرصة بيع تضيع أسبوعياً؟ وكم يُكلّف ذلك شهرياً؟»</div></div>
+            </div>
+          </div>
+          <div class="span-12" style="padding:16px 18px;background:rgba(10,13,24,0.5);border:1px solid rgba(34,197,94,0.18);border-radius:var(--radius-md);">
+            <div style="font-size:11px;font-weight:800;letter-spacing:1.5px;color:#22C55E;margin-bottom:6px;">N · NEED-PAYOFF</div>
+            <div style="font-size:12.5px;color:var(--text-muted);line-height:1.85;">اجعله يبيع لنفسه: «لو اختفت هذه المشكلة، ماذا يعني ذلك لفريقك؟» — الإجابة تأتي من فمه = قناعة أعمق من أي عرض تقني. هنا يقول العميل «نحتاج هذا» قبل أن تقول أنت «عندي حل».</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ─────────── Cognitive Core — Sales ─────────── -->
+      <div class="ql-cognitive" style="margin-bottom:26px;">
+        <span class="ql-eyebrow"><span class="dot"></span>COGNITIVE CORE · كيف تفكر كبائع نخبوي</span>
+        <h3>🧠 النواة المعرفية — Mental Models · Mnemonics · Active Recall</h3>
+        <div class="ql-cog-sub">أدوات ذهنية مختصرة تُحرّكها تحت ضغط الميدان، دون الحاجة للتفكير الواعي.</div>
+
+        <div class="ql-cog-grid">
+          <div class="ql-cog-cell">
+            <div class="ql-cog-tag">🧩 Mental Model</div>
+            <div class="ql-cog-title">Pareto في البيع — 80/20</div>
+            <div class="ql-cog-body">80% من الإيرادات تأتي من 20% من العملاء. اقضِ 80% من وقتك مع من يُعطونك 80%. المبتدئ يُوزّع وقته بالتساوي — الخبير يُركّز الموارد.</div>
+          </div>
+          <div class="ql-cog-cell">
+            <div class="ql-cog-tag">🧩 Mental Model</div>
+            <div class="ql-cog-title">Loss Aversion (Kahneman)</div>
+            <div class="ql-cog-body">ألم الخسارة ضِعف متعة الربح. أعد صياغة العرض: ليس «ستوفّر 20%» بل «كل شهر تتأخر = تخسر X». الخوف من الفقد يحرّك أكثر من الأمل في الربح.</div>
+          </div>
+          <div class="ql-cog-cell">
+            <div class="ql-cog-tag">🔤 Mnemonic</div>
+            <div class="ql-cog-title">BANT · تأهيل العميل</div>
+            <div class="ql-cog-body"><strong>B</strong>udget · <strong>A</strong>uthority · <strong>N</strong>eed · <strong>T</strong>imeline — أي عميل ينقصه أحدها ليس عميلاً بعد. لا تُضيّع وقتك.</div>
+          </div>
+          <div class="ql-cog-cell">
+            <div class="ql-cog-tag">🔤 Mnemonic</div>
+            <div class="ql-cog-title">6 Weapons of Influence (Cialdini)</div>
+            <div class="ql-cog-body"><strong>RC · SL · AS</strong>: <strong>R</strong>eciprocity · <strong>C</strong>ommitment · <strong>S</strong>ocial proof · <strong>L</strong>iking · <strong>A</strong>uthority · <strong>S</strong>carcity. استخدم 2-3 في كل عرض، لا كلها (تبدو كتلاعب).</div>
+          </div>
+          <div class="ql-cog-cell">
+            <div class="ql-cog-tag">🔤 Mnemonic</div>
+            <div class="ql-cog-title">FORM · كسر الجليد</div>
+            <div class="ql-cog-body"><strong>F</strong>amily · <strong>O</strong>ccupation · <strong>R</strong>ecreation · <strong>M</strong>essage — بهذا الترتيب. العائلة قبل العمل — يبني علاقة قبل صفقة.</div>
+          </div>
+          <div class="ql-cog-cell">
+            <div class="ql-cog-tag">🧩 Mental Model</div>
+            <div class="ql-cog-title">Zone of Possible Agreement (ZOPA)</div>
+            <div class="ql-cog-body">المنطقة بين أقصى ما ستقبل وأدنى ما سيدفع. لا وجود لاتفاق خارجها. اعرف حدودك قبل دخول الغرفة — وإلا ستوقّع ما تندم عليه.</div>
+          </div>
+        </div>
+
+        <div style="margin-top:18px;display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+          <div class="ql-recall" onclick="this.classList.toggle('open')">
+            <div class="ql-recall-q">⚡ Active Recall #1</div>
+            <span class="ql-recall-hint">متى تستخدم Scarcity ومتى تتجنّبها؟</span>
+            <div class="ql-recall-a"><strong style="color:var(--accent);">استخدم:</strong> عندما تكون الندرة حقيقية (3 مقاعد متبقية، السعر يرتفع فعلياً). <strong style="color:#EF4444;">تجنّب:</strong> الندرة المصطنعة — عميل واحد ذكي سيكتشف أنها كذبة، ويُدمّر ثقته للأبد. القاعدة: Scarcity صادقة تبيع، كاذبة تقتل السمعة.</div>
+          </div>
+          <div class="ql-recall" onclick="this.classList.toggle('open')">
+            <div class="ql-recall-q">⚡ Active Recall #2</div>
+            <span class="ql-recall-hint">ما خطوات HEAT للعميل الغاضب؟</span>
+            <div class="ql-recall-a"><strong style="color:var(--accent);">H</strong>ear (استمع دون مقاطعة) → <strong style="color:var(--accent);">E</strong>mpathize (سمِّ المشاعر) → <strong style="color:var(--accent);">A</strong>pologize (اعتذر دون تبرير) → <strong style="color:var(--accent);">T</strong>ake action (خطوة ملموسة الآن). القفز للحل قبل HEA = إشعال الحريق.</div>
+          </div>
+          <div class="ql-recall" onclick="this.classList.toggle('open')">
+            <div class="ql-recall-q">⚡ Active Recall #3</div>
+            <span class="ql-recall-hint">ما Foot-in-the-Door vs Door-in-the-Face؟</span>
+            <div class="ql-recall-a"><strong style="color:var(--accent);">FITD:</strong> طلب صغير (نعم) → طلب كبير (نعم، لأنه ملتزم بالاتساق). <strong style="color:var(--accent);">DITF:</strong> طلب ضخم (لا) → طلب متوسط (نعم، لأنه يبدو معقولاً مقارنة). Cialdini أثبت فعالية الاثنين — اختر حسب السياق.</div>
+          </div>
+          <div class="ql-recall" onclick="this.classList.toggle('open')">
+            <div class="ql-recall-q">⚡ Active Recall #4</div>
+            <span class="ql-recall-hint">ما DISC؟ وكيف تبيع لكل نوع؟</span>
+            <div class="ql-recall-a"><strong style="color:var(--accent);">D</strong>ominant (سريع، نتائج) → تكلّم بأرقام ومباشرة. <strong style="color:var(--accent);">I</strong>nfluential (اجتماعي) → احكِ قصصاً. <strong style="color:var(--accent);">S</strong>teady (حذر) → اطمئنه بالضمانات. <strong style="color:var(--accent);">C</strong>onscientious (تحليلي) → قدّم بيانات ومواصفات. قراءة النوع في أول دقيقتين = مفتاح البيع.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BLOCK Z3: CBT للبائع — إدارة الرفض ذاتياً -->
+      <div style="margin:28px 0 14px;">
+        <span class="ql-eyebrow"><span class="dot"></span>MODULE · CBT FOR SELLERS</span>
+        <div style="font-size:20px;font-weight:900;color:var(--text);letter-spacing:-0.3px;">ELITE BLOCK — كيف تُدير رفض العميل نفسياً (CBT)</div>
+        <div style="font-size:12.5px;color:var(--text-muted);line-height:1.85;max-width:780px;">البائع النخبوي يسمع «لا» 50+ مرة أسبوعياً. الفرق بينه والمبتدئ ليس الذكاء — بل <strong style="color:var(--text);">إعادة التأطير المعرفي</strong>.</div>
+      </div>
+
+      <div class="card" style="margin-bottom:26px;padding:0;overflow:hidden;">
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th class="situation-col" style="width:24%;">الفكرة المعرفية المُشوَّهة</th>
+              <th class="wrong-col" style="width:36%;">الصوت الداخلي السلبي (Automatic Thought)</th>
+              <th class="right-col" style="width:40%;">إعادة التأطير (CBT Reframe)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="situation">Personalization</td>
+              <td class="wrong">«رفضني لأنني بائع سيء.»</td>
+              <td class="right">«رفض العرض في هذا التوقيت لأسبابه. شخصيتي لم تكن على الطاولة.»</td>
+            </tr>
+            <tr>
+              <td class="situation">All-or-Nothing</td>
+              <td class="wrong">«لم أُغلق هذه الصفقة — أنا فاشل.»</td>
+              <td class="right">«لم أُغلق واحدة. أُغلقت 4 هذا الشهر. هذه بيانات، لا حكم ذاتي.»</td>
+            </tr>
+            <tr>
+              <td class="situation">Mind Reading</td>
+              <td class="wrong">«أكيد يعتقد أنني أُضيّع وقته.»</td>
+              <td class="right">«لا أعرف ما يعتقد. سأسأله مباشرة: ما الذي يمنعك؟»</td>
+            </tr>
+            <tr>
+              <td class="situation">Catastrophizing</td>
+              <td class="wrong">«إذا خسرت هذه الصفقة سأُطرد.»</td>
+              <td class="right">«صفقة واحدة ليست كل الربع. سأتعلّم منها وأحرّك التالية.»</td>
+            </tr>
+            <tr>
+              <td class="situation">Emotional Reasoning</td>
+              <td class="wrong">«أشعر أنني سأفشل — إذن سأفشل.»</td>
+              <td class="right">«المشاعر ليست حقائق. سلوكي (العمل، التحضير) يُحدّد النتيجة لا مشاعري.»</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- BLOCK Z4: Dilemma Lab — Elite Sales -->
+      <div style="margin:28px 0 14px;">
+        <span class="ql-eyebrow"><span class="dot"></span>DILEMMA LAB · HIGH-STAKES SIM</span>
+        <div style="font-size:20px;font-weight:900;color:var(--text);letter-spacing:-0.3px;">ELITE BLOCK — معضلات البائع النخبوي</div>
+      </div>
+
+      <div class="ql-glass" style="padding:22px 24px;margin-bottom:20px;">
+        <div style="font-size:13px;font-weight:800;color:var(--text);margin-bottom:6px;">🚨 السيناريو #1 — العميل يطلب خصماً يتجاوز هامشك</div>
+        <div style="font-size:12.5px;color:var(--text-muted);line-height:1.85;">صفقة 500K ر.س. يطلب خصم 30% — سيُحوّل الصفقة لخسارة. لكنه عميل استراتيجي قد يفتح سوقاً جديداً.</div>
+        <div class="ql-dilemma">
+          <div class="ql-dilemma-opt good"><span class="lvl">جيد</span><div class="hd">ترفض بأدب وتحتفظ بالهامش</div><div class="bd">صحي مالياً لكنك قد تخسر أبواباً استراتيجية. مقبول قصير المدى.</div></div>
+          <div class="ql-dilemma-opt pro"><span class="lvl">احترافي</span><div class="hd">Trade — لا Discount</div><div class="bd">«الـ 30% غير ممكنة على السعر، لكن أُقدّم 15% مقابل عقد 3 سنوات + case study معتمدة + لقاء مع 3 عملاء محتملين تُحيلهم. ما رأيك؟» — تحمي الهامش وتُنشئ قيمة مضافة متبادلة.</div></div>
+          <div class="ql-dilemma-opt bad"><span class="lvl">كارثي</span><div class="hd">توافق على الـ30% لتحقيق الـ quota</div><div class="bd">خسارة مالية + سابقة تدمّر التفاوضات المستقبلية مع كل عميل + فريق العمليات سيرفض التنفيذ + مديرك سيعرف ويُعاقبك.</div></div>
+        </div>
+      </div>
+
+      <div class="ql-glass" style="padding:22px 24px;margin-bottom:20px;">
+        <div style="font-size:13px;font-weight:800;color:var(--text);margin-bottom:6px;">🚨 السيناريو #2 — اكتشفت أن منافسك يتلاعب بميزات ادّعى أنها عنده</div>
+        <div style="font-size:12.5px;color:var(--text-muted);line-height:1.85;">العميل يُقارن وعلى وشك اختيار المنافس بناءً على معلومات خاطئة. لديك دليل على الكذب.</div>
+        <div class="ql-dilemma">
+          <div class="ql-dilemma-opt good"><span class="lvl">جيد</span><div class="hd">تُرسل ميزاتك التفصيلية دون ذكر المنافس</div><div class="bd">مهني لكنه لا يُعالج التشويش. العميل قد يظل على قراره.</div></div>
+          <div class="ql-dilemma-opt pro"><span class="lvl">احترافي</span><div class="hd">مقارنة موضوعية موثّقة + تدعوه للتحقق بنفسه</div><div class="bd">«هذه مقارنة ميزة-بميزة بمصادرها. أرشّح لك تسأل المنافس مباشرة عن هذه النقاط الثلاث — أريدك تختار الأفضل لك، وليس الأفضل إقناعاً.» — شفافية + ثقة + دعوة للتحقق = مصداقية قاتلة.</div></div>
+          <div class="ql-dilemma-opt bad"><span class="lvl">كارثي</span><div class="hd">تكشف «كذبهم» بغضب وتُشهّر علنياً</div><div class="bd">تبدو مريراً، غير محترف، وتجذب العميل لحلبة نفسية لا يريدها. كما قد تتعرّض لدعوى قضائية على التشهير.</div></div>
+        </div>
+      </div>
+
+      <div class="ql-glass" style="padding:22px 24px;margin-bottom:20px;">
+        <div style="font-size:13px;font-weight:800;color:var(--text);margin-bottom:6px;">🚨 السيناريو #3 — صانع القرار يطلب عمولة شخصية مقابل الصفقة</div>
+        <div style="font-size:12.5px;color:var(--text-muted);line-height:1.85;">صفقة كبيرة. المشتري يلمّح لـ «إكرامية» 5% تحت الطاولة.</div>
+        <div class="ql-dilemma">
+          <div class="ql-dilemma-opt good"><span class="lvl">جيد</span><div class="hd">ترفض وتنسحب بهدوء</div><div class="bd">آمن أخلاقياً لكنه يترك ثغرة: المنافس الفاسد سيأخذ الصفقة والعميل سيتضرّر لاحقاً.</div></div>
+          <div class="ql-dilemma-opt pro"><span class="lvl">احترافي</span><div class="hd">ترفض + توثّق + تُبلّغ الـ Compliance فوراً</div><div class="bd">«لا أستطيع الموافقة. سياسة شركتنا صارمة في هذا. لكنني أستطيع تقديم ضمان ممتد رسمياً يعود على الشركة.» — ثم توثّق المحادثة وتُبلّغ قسم الامتثال لحماية نفسك قانونياً.</div></div>
+          <div class="ql-dilemma-opt bad"><span class="lvl">كارثي</span><div class="hd">تقبل لإنجاز الصفقة</div><div class="bd">قانون مكافحة الرشوة (داخلياً ودولياً) يُجرّم هذا. عقوبات: فصل فوري، قضايا جنائية، سجن، حظر مهني، ومحو السمعة للأبد. لا توجد صفقة تستحق هذا.</div></div>
+        </div>
+      </div>
+
     </section><!-- /page-fieldsales -->
 
 
@@ -6015,13 +6526,15 @@
         <!-- Category filters -->
         <div style="display:flex; gap:8px; margin-bottom:20px; flex-wrap:wrap; align-items:center;">
           <span style="font-size:11px; font-weight:700; color:var(--text-faint); letter-spacing:1px; text-transform:uppercase; margin-left:4px;">الفئة:</span>
-          <button class="sim-cat-btn active" onclick="filterSimCat('all', this)">الكل (75)</button>
+          <button class="sim-cat-btn active" onclick="filterSimCat('all', this)">الكل (81)</button>
           <button class="sim-cat-btn" onclick="filterSimCat('callcenter', this)">📞 كول سنتر (20)</button>
           <button class="sim-cat-btn" onclick="filterSimCat('sales', this)">💼 مبيعات (18)</button>
           <button class="sim-cat-btn" onclick="filterSimCat('account', this)">🤝 أكونت منجر (5)</button>
           <button class="sim-cat-btn" onclick="filterSimCat('repair', this)">🔧 مركز الصيانة (15)</button>
           <button class="sim-cat-btn" onclick="filterSimCat('social', this)">📱 سوشيال ميديا (5)</button>
           <button class="sim-cat-btn" onclick="filterSimCat('negotiation', this)">💼 تفاوض وظيفي (12)</button>
+          <button class="sim-cat-btn" onclick="filterSimCat('programming', this)" style="background:linear-gradient(135deg,rgba(6,182,212,0.14),rgba(139,92,246,0.1));">💻 برمجة نخبوية (3)</button>
+          <button class="sim-cat-btn" onclick="filterSimCat('accounting', this)" style="background:linear-gradient(135deg,rgba(245,158,11,0.14),rgba(16,185,129,0.1));">🧮 محاسبة احترافية (3)</button>
         </div>
 
         <!-- Scenario cards grid -->
@@ -7053,6 +7566,8 @@
       .sim-scenario-card.cat-negotiation::before  { background: linear-gradient(90deg, #EAB308, #F97316); }
       .sim-scenario-card.cat-account::before      { background: linear-gradient(90deg, #A855F7, #6366F1); }
       .sim-scenario-card.cat-repair::before       { background: linear-gradient(90deg, #F97316, #EF4444); }
+      .sim-scenario-card.cat-programming::before  { background: linear-gradient(90deg, #06B6D4, #8B5CF6); }
+      .sim-scenario-card.cat-accounting::before   { background: linear-gradient(90deg, #F59E0B, #10B981); }
 
       .sim-scenario-card:hover { border-color: var(--border-hover); transform: translateY(-3px); box-shadow: var(--shadow-md); }
       .sim-scenario-card.completed { border-color: rgba(34,197,94,0.3); }
@@ -8383,6 +8898,409 @@
         </div>
       </div>
 
+      <!-- ═══════════════════════════════════════════════════════════
+           QUANTUM LEAP v12.2 — Programming Elite Expansion
+           (System Design · Design Patterns · Clean Code · Debug Psychology)
+      ═══════════════════════════════════════════════════════════ -->
+
+      <!-- BLOCK D: System Design Thinking — مهندس الأنظمة الحقيقي -->
+      <div style="margin:28px 0 14px;">
+        <span class="ql-eyebrow"><span class="dot"></span>MODULE · SYSTEM DESIGN</span>
+        <div style="font-size:20px;font-weight:900;color:var(--text);letter-spacing:-0.3px;">BLOCK D — تصميم الأنظمة (System Design)</div>
+        <div style="font-size:12.5px;color:var(--text-muted);line-height:1.85;max-width:720px;">ليس حفظ «المصطلحات» — بل تعلّم <em>كيف تفكر</em> أمام مشكلة بلا حل واحد. كل قرار معماري = trade-off.</div>
+      </div>
+
+      <div class="ql-geo-grid" style="margin-bottom:28px;">
+        <div class="ql-glass ql-float span-7" style="padding:22px 24px;">
+          <div style="font-size:11px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:#06B6D4;margin-bottom:8px;">🏛️ منهجية «4S» للتصميم</div>
+          <div style="font-size:14px;font-weight:800;color:var(--text);margin-bottom:10px;">Scenarios → Services → Storage → Scale</div>
+          <div style="font-size:12.5px;color:var(--text-muted);line-height:1.85;">
+            <strong style="color:var(--text);">1) Scenarios:</strong> ما الذي سيفعله المستخدم فعلاً؟ DAU، QPS، نسبة Reads/Writes، حجم الطلب الواحد.<br>
+            <strong style="color:var(--text);">2) Services:</strong> ما المكونات المنطقية؟ API Gateway، Auth، Business، Workers.<br>
+            <strong style="color:var(--text);">3) Storage:</strong> SQL أم NoSQL؟ العلاقات أم السرعة؟ Consistency أم Availability؟ (CAP).<br>
+            <strong style="color:var(--text);">4) Scale:</strong> أين يختنق النظام عند 10x؟ Cache، CDN، Sharding، Read-Replicas، Queue.
+          </div>
+          <div class="ql-recall" onclick="this.classList.toggle('open')">
+            <div class="ql-recall-q">🧠 Active Recall — قبل أن تقرأ الإجابة</div>
+            <span class="ql-recall-hint">اضغط لاسترجاع المعلومة ذهنياً أولاً…</span>
+            <div class="ql-recall-a">نظام مثل Twitter: 300M DAU، ~6K tweets/sec. السؤال: هل الـ bottleneck في الكتابة أم القراءة؟<br><strong style="color:var(--accent);">الإجابة:</strong> القراءة. نسبة Read:Write تقارب 1000:1 — لذلك الحل = <em>Fan-out on Write</em> إلى Timeline Cache (Redis) لكل متابع. الـ storage المفضّل: Cassandra (write-heavy + eventually consistent) مع Redis للـ hot timelines.</div>
+          </div>
+        </div>
+
+        <div class="ql-glass ql-float ql-accent-violet span-5" style="padding:22px 24px;">
+          <div style="font-size:11px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:#8B5CF6;margin-bottom:8px;">⚖️ CAP Theorem — تختار اثنين فقط</div>
+          <div style="display:flex;flex-direction:column;gap:10px;font-size:12.5px;color:var(--text-muted);line-height:1.8;">
+            <div><strong style="color:var(--text);">C · Consistency:</strong> كل قارئ يرى آخر كتابة — دائماً.</div>
+            <div><strong style="color:var(--text);">A · Availability:</strong> كل طلب يحصل على رد — دائماً.</div>
+            <div><strong style="color:var(--text);">P · Partition Tolerance:</strong> النظام يعمل رغم انقطاع الشبكة.</div>
+            <div style="padding:10px 12px;background:rgba(139,92,246,0.08);border:1px solid rgba(139,92,246,0.2);border-radius:var(--radius-sm);">في العالم الحقيقي P ليست خياراً — شبكات تتقطّع. فالاختيار الحقيقي بين <strong style="color:#8B5CF6;">CP</strong> (بنوك) و<strong style="color:#8B5CF6;">AP</strong> (سوشيال ميديا).</div>
+          </div>
+        </div>
+
+        <div class="ql-glass ql-float span-6" style="padding:22px 24px;">
+          <div style="font-size:11px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:#22C55E;margin-bottom:8px;">🔁 Idempotency — المفتاح الذي يُنقذ الإنتاج</div>
+          <div style="font-size:12.5px;color:var(--text-muted);line-height:1.85;">
+            Idempotent = تكرار الطلب لا يُغيّر النتيجة. <strong style="color:var(--text);">POST /payments</strong> بدون idempotency key = كارثة عند retry. الحل: Client يُرسل <code style="background:rgba(102,252,241,0.1);padding:1px 6px;border-radius:4px;color:var(--accent);">Idempotency-Key: UUID</code> والسيرفر يُخزّنه 24h. أي retry بنفس المفتاح = نفس النتيجة، بدون خصم مزدوج.
+          </div>
+          <div style="margin-top:10px;padding:10px 12px;background:rgba(34,197,94,0.06);border-right:3px solid #22C55E;border-radius:var(--radius-sm);font-size:11.5px;color:var(--text);">
+            <strong>قاعدة:</strong> أي endpoint يُعدّل الحالة + يتعامل مع أموال = يجب أن يكون idempotent. لا استثناءات.
+          </div>
+        </div>
+
+        <div class="ql-glass ql-float span-6" style="padding:22px 24px;">
+          <div style="font-size:11px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:#F59E0B;margin-bottom:8px;">🌊 Backpressure — ما الذي يفعله النظام عند الغرق؟</div>
+          <div style="font-size:12.5px;color:var(--text-muted);line-height:1.85;">
+            الخوادم تتلقى طلبات أسرع مما تستطيع معالجتها. بدون backpressure = memory leak → crash → cascade failure.<br>
+            <strong style="color:var(--text);">الأدوات:</strong> Queue bounded (ترفض عند الامتلاء)، Circuit Breaker (يفتح الدائرة عند الفشل)، Rate Limiter (token bucket)، Load Shedding (إسقاط طلبات منخفضة الأولوية).
+          </div>
+        </div>
+      </div>
+
+      <!-- BLOCK E: Design Patterns كأدوات لغوية بين المهندسين -->
+      <div style="margin:28px 0 14px;">
+        <span class="ql-eyebrow"><span class="dot"></span>MODULE · DESIGN PATTERNS</span>
+        <div style="font-size:20px;font-weight:900;color:var(--text);letter-spacing:-0.3px;">BLOCK E — Design Patterns — لغة مشتركة بين المهندسين</div>
+        <div style="font-size:12.5px;color:var(--text-muted);line-height:1.85;max-width:720px;">ليست «صيغاً سحرية» — هي <strong style="color:var(--text);">مفردات</strong>. قول «Strategy Pattern» يختصر 20 سطراً من الشرح لزميلك. <em>Gang of Four · 1994</em>.</div>
+      </div>
+
+      <div class="psych-accordion" style="margin-bottom:28px;">
+
+        <div class="psych-acc-item open">
+          <div class="psych-acc-header" onclick="this.closest('.psych-acc-item').classList.toggle('open')">
+            <div class="psych-acc-emoji">🎯</div>
+            <div class="psych-acc-title">
+              <div class="psych-acc-name">Strategy Pattern — إبدال الخوارزمية بدون لمس الكود</div>
+              <div class="psych-acc-ref">GoF · Behavioral · 1994</div>
+            </div>
+            <div class="psych-acc-badges"><span class="tag accent">الأكثر استخداماً</span></div>
+            <svg class="psych-acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+          <div class="psych-acc-body">
+            <div class="psych-acc-grid">
+              <div class="psych-info-block full-width">
+                <div class="psych-info-label">المشكلة التي يحلّها</div>
+                <div class="psych-info-text">تحتاج تنفيذ عملية بعدة طرق (تشفير، ترتيب، حساب ضريبة) ولا تريد if/else/switch ضخم يتكاثر كل شهر. <strong style="color:var(--text);">الحل:</strong> كل طريقة = class مستقل يُطبّق نفس الواجهة. الـ Context يتلقى الاستراتيجية ويستخدمها دون معرفة تفاصيلها.</div>
+              </div>
+              <div class="psych-info-block">
+                <div class="psych-info-label">✅ متى تستخدمه</div>
+                <div class="psych-info-text">أكثر من 3 تنفيذات محتملة · الاستراتيجية تتغير runtime · تريد تضيف استراتيجية بدون تعديل الموجود (مبدأ Open/Closed).</div>
+              </div>
+              <div class="psych-info-block">
+                <div class="psych-info-label">❌ متى لا تستخدمه</div>
+                <div class="psych-info-text">لديك تنفيذان فقط ولن يزيدا · الحمل الإداري للـ classes أعلى من الفائدة · الفرق بين الخوارزميات سطر واحد (استخدم lambda).</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="psych-acc-item">
+          <div class="psych-acc-header" onclick="this.closest('.psych-acc-item').classList.toggle('open')">
+            <div class="psych-acc-emoji">👁️</div>
+            <div class="psych-acc-title">
+              <div class="psych-acc-name">Observer Pattern — Pub/Sub بدون coupling</div>
+              <div class="psych-acc-ref">GoF · Behavioral · أساس Event-Driven Architecture</div>
+            </div>
+            <div class="psych-acc-badges"><span class="tag blue">معمارية</span></div>
+            <svg class="psych-acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+          <div class="psych-acc-body">
+            <div class="psych-acc-grid">
+              <div class="psych-info-block full-width">
+                <div class="psych-info-label">الفكرة الجوهرية</div>
+                <div class="psych-info-text">Subject يحتفظ بقائمة Observers. عند حدث ما، يُخطرهم جميعاً. Observers يأتون ويذهبون دون علم Subject التفصيلي بهم — فقط يعرف أنهم يُطبّقون update(). <strong style="color:var(--text);">أمثلة حية:</strong> React state → re-render components، Redis Pub/Sub، DOM event listeners، Kafka topics.</div>
+              </div>
+              <div class="psych-info-block">
+                <div class="psych-info-label">🪤 الفخ الشائع</div>
+                <div class="psych-info-text">Memory leaks من Observers لم يُلغَ اشتراكها. كل subscribe() يجب أن يُقابله unsubscribe() في cleanup — وإلا الـ GC لن يُحرّرها.</div>
+              </div>
+              <div class="psych-info-block">
+                <div class="psych-info-label">🧠 Mental Model</div>
+                <div class="psych-info-text">«Subject = إذاعة، Observers = مستمعون. الإذاعة لا تعرف من يستمع — فقط تبثّ.» هذا الفصل يُعطيك مرونة هائلة.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="psych-acc-item">
+          <div class="psych-acc-header" onclick="this.closest('.psych-acc-item').classList.toggle('open')">
+            <div class="psych-acc-emoji">🏭</div>
+            <div class="psych-acc-title">
+              <div class="psych-acc-name">Factory — إنشاء كائنات بدون تشغيل new في كل مكان</div>
+              <div class="psych-acc-ref">GoF · Creational</div>
+            </div>
+            <div class="psych-acc-badges"><span class="tag yellow">أساس DI</span></div>
+            <svg class="psych-acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+          <div class="psych-acc-body">
+            <div class="psych-acc-grid">
+              <div class="psych-info-block full-width">
+                <div class="psych-info-label">لماذا لا تستخدم new مباشرة؟</div>
+                <div class="psych-info-text">لأنك تربط كودك بنوع محدد. تغيير الـ implementation يتطلب تغيير كل مكان فيه new. الـ Factory يُخفي قرار «أي كلاس نُنشئ» خلف واجهة واحدة — وتستطيع تبديل السلوك من مكان واحد. هذا الأساس الذي يقف عليه كل Dependency Injection container.</div>
+              </div>
+              <div class="psych-info-block">
+                <div class="psych-info-label">📌 مثال واقعي</div>
+                <div class="psych-info-text">PaymentGatewayFactory يُرجع Stripe أو PayPal أو Local بناءً على config. الكود المستدعي لا يعرف أيهم — فقط <code style="color:var(--accent);">gateway.charge()</code>.</div>
+              </div>
+              <div class="psych-info-block">
+                <div class="psych-info-label">⚠️ تحذير</div>
+                <div class="psych-info-text">لا تصنع Factory لكلاس واحد فقط — over-engineering. المؤشر: «هل سأحتاج بديلاً لهذا الكلاس في المستقبل القريب؟»</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="psych-acc-item">
+          <div class="psych-acc-header" onclick="this.closest('.psych-acc-item').classList.toggle('open')">
+            <div class="psych-acc-emoji">🎁</div>
+            <div class="psych-acc-title">
+              <div class="psych-acc-name">Decorator — إضافة سلوك دون وراثة مُتشعّبة</div>
+              <div class="psych-acc-ref">GoF · Structural · يُفضّل على subclassing</div>
+            </div>
+            <div class="psych-acc-badges"><span class="tag accent">مرونة عالية</span></div>
+            <svg class="psych-acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+          <div class="psych-acc-body">
+            <div class="psych-acc-grid">
+              <div class="psych-info-block full-width">
+                <div class="psych-info-label">المشكلة مع الوراثة</div>
+                <div class="psych-info-text">لديك Coffee. تريد CoffeeWithMilk، CoffeeWithSugar، CoffeeWithMilkAndSugar، CoffeeWithMilkAndSugarAndCaramel… انفجار subclasses. <strong style="color:var(--text);">الحل:</strong> Decorator يُغلّف الكائن ويُضيف سلوكاً. <code style="color:var(--accent);">new Sugar(new Milk(new Coffee()))</code>. تركيب ديناميكي، لا شجرة ثابتة.</div>
+              </div>
+              <div class="psych-info-block">
+                <div class="psych-info-label">🔥 حيث تراه يومياً</div>
+                <div class="psych-info-text">Middleware في Express/Koa، Python decorators، HTTP interceptors في Axios، Streams في Node.js.</div>
+              </div>
+              <div class="psych-info-block">
+                <div class="psych-info-label">🧠 قاعدة GoF الذهبية</div>
+                <div class="psych-info-text">«Favor composition over inheritance» — التركيب أكثر مرونة من الوراثة. حين تكتب extends فكّر: هل يمكنني <em>تركيب</em> بدلاً من <em>توريث</em>؟</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="psych-acc-item">
+          <div class="psych-acc-header" onclick="this.closest('.psych-acc-item').classList.toggle('open')">
+            <div class="psych-acc-emoji">🔒</div>
+            <div class="psych-acc-title">
+              <div class="psych-acc-name">Singleton — أخطر نمط في الكتاب</div>
+              <div class="psych-acc-ref">GoF · Creational · يُسمّى Anti-Pattern عند المبالغة</div>
+            </div>
+            <div class="psych-acc-badges"><span class="tag red">استخدم بحذر</span></div>
+            <svg class="psych-acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+          <div class="psych-acc-body">
+            <div class="psych-acc-grid">
+              <div class="psych-info-block full-width">
+                <div class="psych-info-label">لماذا يُكرَه؟</div>
+                <div class="psych-info-text">Singleton = Global state مُقنَّع. يُدمّر الـ testability (كيف تُبدل instance في الاختبار؟)، يُخفي التبعيات، ويُسبّب race conditions في multithreaded. <strong style="color:var(--text);">البديل الأنظف:</strong> DI container يُدير lifecycle واحد للـ instance دون الصفات السيئة للـ Singleton التقليدي.</div>
+              </div>
+              <div class="psych-warning-block">
+                <div class="psych-warning-icon">⚠️</div>
+                <div class="psych-warning-text">إذا وجدت نفسك تكتب <code>MyClass.getInstance()</code> — اسأل: هل هذا <em>مورد حقيقي فريد</em> (connection pool, logger, config)؟ أم مجرد كسل في تمرير التبعية؟</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- BLOCK F: Psychology of Debugging — CBT للمبرمج -->
+      <div style="margin:28px 0 14px;">
+        <span class="ql-eyebrow"><span class="dot"></span>MODULE · COGNITIVE BEHAVIORAL CODING</span>
+        <div style="font-size:20px;font-weight:900;color:var(--text);letter-spacing:-0.3px;">BLOCK F — علم نفس الـ Debugging (CBT للمبرمج)</div>
+        <div style="font-size:12.5px;color:var(--text-muted);line-height:1.85;max-width:780px;">الـ debug ليس مهارة تقنية فقط — هو <strong style="color:var(--text);">إدارة عواطف تحت ضغط</strong>. العلاج المعرفي السلوكي (CBT · Aaron Beck 1960s) يُقدّم أدوات لكسر الحلقات الذهنية السلبية التي تُطيل الـ bug ساعات.</div>
+      </div>
+
+      <div class="ql-glass" style="padding:24px 28px;margin-bottom:26px;">
+        <div class="ql-geo-grid">
+
+          <div class="span-6" style="padding:18px;background:rgba(10,13,24,0.55);border:1px solid rgba(6,182,212,0.18);border-radius:var(--radius-md);">
+            <div style="font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:#06B6D4;margin-bottom:8px;">🌀 Cognitive Distortion #1 · Catastrophizing</div>
+            <div style="font-size:12.5px;color:var(--text-muted);line-height:1.85;">«هذا الـ bug يعني أن النظام كله مكسور — وسيتم فصلي.» الدماغ تحت الضغط يُضخّم. <strong style="color:var(--text);">CBT Reframe:</strong> اسأل نفسك «ما أسوأ شيء ممكن فعلياً؟ وما احتماله؟» — غالباً 5% لا 95%.</div>
+          </div>
+
+          <div class="span-6" style="padding:18px;background:rgba(10,13,24,0.55);border:1px solid rgba(139,92,246,0.18);border-radius:var(--radius-md);">
+            <div style="font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:#8B5CF6;margin-bottom:8px;">🔁 Cognitive Distortion #2 · Rumination</div>
+            <div style="font-size:12.5px;color:var(--text-muted);line-height:1.85;">3 ساعات في نفس stack trace بدون تقدم. العقل يدور في حلقة. <strong style="color:var(--text);">Behavioral Intervention:</strong> قم، امشِ 10 دقائق، اشرب ماء. 60% من الـ bugs تُحلّ بعد الابتعاد — لأن الـ default mode network يعمل على المشكلة في الخلفية.</div>
+          </div>
+
+          <div class="span-6" style="padding:18px;background:rgba(10,13,24,0.55);border:1px solid rgba(245,158,11,0.18);border-radius:var(--radius-md);">
+            <div style="font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:#F59E0B;margin-bottom:8px;">🎭 Cognitive Distortion #3 · Personalization</div>
+            <div style="font-size:12.5px;color:var(--text-muted);line-height:1.85;">«أنا مبرمج سيء لأنني لا أجد الخطأ.» الـ bug لا يعكس قيمتك. Linus Torvalds يقضي ساعات في debug. <strong style="color:var(--text);">Reframe:</strong> «هذا bug صعب، ليس أنا ضعيف. المحترف يُواجه أصعب الـ bugs — لأن السهلة تُحلّ في 5 دقائق.»</div>
+          </div>
+
+          <div class="span-6" style="padding:18px;background:rgba(10,13,24,0.55);border:1px solid rgba(34,197,94,0.18);border-radius:var(--radius-md);">
+            <div style="font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:#22C55E;margin-bottom:8px;">⏳ Cognitive Distortion #4 · Fortune Telling</div>
+            <div style="font-size:12.5px;color:var(--text-muted);line-height:1.85;">«لن أحلّ هذا أبداً.» — تنبؤ بلا دليل. <strong style="color:var(--text);">Behavioral Experiment:</strong> حدّد timebox 25 دقيقة (Pomodoro). ركّز. إذا لم تتقدم — اطلب مساعدة. الـ timebox يُحطّم شلل التنبؤ.</div>
+          </div>
+
+        </div>
+
+        <div style="margin-top:18px;padding:16px 18px;background:linear-gradient(135deg,rgba(102,252,241,0.08),rgba(139,92,246,0.06));border:1px solid rgba(102,252,241,0.2);border-radius:var(--radius-md);">
+          <div style="font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent);margin-bottom:6px;">🧘 Behavioralism · قاعدة «15/5/1»</div>
+          <div style="font-size:12.5px;color:var(--text-muted);line-height:1.85;">
+            <strong style="color:var(--text);">15 دقيقة</strong> تُجرّب بنفسك (بناء ثقة + تعلم مستقل) · <strong style="color:var(--text);">5 دقائق</strong> تبحث في التوثيق/Stack Overflow (مهارة بحث) · <strong style="color:var(--text);">1 دقيقة</strong> قبل طلب المساعدة: اكتب ما جرّبته، ما الفرضيات، ما المُتوقع مقابل ما يحدث. هذا يُوفّر وقت زميلك ويجعلك أسرع في الـ debug لاحقاً — كثير من الأسئلة تُجاب بنفسها أثناء الكتابة (Rubber Duck).
+          </div>
+        </div>
+      </div>
+
+      <!-- BLOCK G: Clean Code — Uncle Bob ملخّصاً -->
+      <div style="margin:28px 0 14px;">
+        <span class="ql-eyebrow"><span class="dot"></span>MODULE · CLEAN CODE</span>
+        <div style="font-size:20px;font-weight:900;color:var(--text);letter-spacing:-0.3px;">BLOCK G — Clean Code — قواعد Robert C. Martin المطبّقة</div>
+        <div style="font-size:12.5px;color:var(--text-muted);line-height:1.85;max-width:780px;">«الكود يُقرَأ 10 مرات لكل مرة يُكتَب.» — Uncle Bob · Clean Code · 2008</div>
+      </div>
+
+      <div class="card" style="margin-bottom:26px;padding:0;overflow:hidden;">
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th class="situation-col" style="width:22%;">القاعدة</th>
+              <th class="wrong-col" style="width:30%;">قبل (Smell)</th>
+              <th class="right-col" style="width:30%;">بعد (Clean)</th>
+              <th style="width:18%;text-align:right;font-size:11px;font-weight:700;color:var(--text-faint);text-transform:uppercase;letter-spacing:0.8px;">المبدأ</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="situation">أسماء مُعبّرة</td>
+              <td class="wrong"><code style="color:#EF4444;">let d = new Date(); let x = d - u.c;</code></td>
+              <td class="right"><code style="color:#22C55E;">const daysSinceSignup = today - user.createdAt;</code></td>
+              <td style="font-size:11px;color:var(--text-muted);">الاسم = وثيقة</td>
+            </tr>
+            <tr>
+              <td class="situation">دالة واحدة = مهمة واحدة</td>
+              <td class="wrong">دالة 80 سطراً تُدقّق + تحفظ + تُرسل إيميل</td>
+              <td class="right">validate() · save() · notify() — كل واحدة &lt;20 سطراً</td>
+              <td style="font-size:11px;color:var(--text-muted);">SRP + Step-Down</td>
+            </tr>
+            <tr>
+              <td class="situation">ارتفاع التجريد موحّد</td>
+              <td class="wrong">دالة تخلط HTTP details + SQL + business logic</td>
+              <td class="right">طبقات: Controller → Service → Repository</td>
+              <td style="font-size:11px;color:var(--text-muted);">Clean Architecture</td>
+            </tr>
+            <tr>
+              <td class="situation">تعليقات = فشل</td>
+              <td class="wrong"><code style="color:#EF4444;">// نحسب الضريبة</code> فوق كود مشوّش</td>
+              <td class="right">دالة <code style="color:#22C55E;">calculateVatForInvoice()</code> بدون تعليق</td>
+              <td style="font-size:11px;color:var(--text-muted);">Code Over Comments</td>
+            </tr>
+            <tr>
+              <td class="situation">Magic Numbers</td>
+              <td class="wrong"><code style="color:#EF4444;">if (age &gt; 17 &amp;&amp; score * 0.15 &gt; 50)</code></td>
+              <td class="right"><code style="color:#22C55E;">if (isAdult(user) &amp;&amp; hasPassingDiscount(score))</code></td>
+              <td style="font-size:11px;color:var(--text-muted);">Intention-Revealing</td>
+            </tr>
+            <tr>
+              <td class="situation">Boy Scout Rule</td>
+              <td class="wrong">أرى كود سيء وأتجاهله («مو من شغلي»)</td>
+              <td class="right">اترك الملف أنظف مما وجدته — ولو تنظيف اسم متغير</td>
+              <td style="font-size:11px;color:var(--text-muted);">Continuous Grooming</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- ─────────── Cognitive Core for Programming ─────────── -->
+      <div class="ql-cognitive" style="margin-bottom:26px;">
+        <span class="ql-eyebrow"><span class="dot"></span>COGNITIVE CORE · كيف تتعلّم البرمجة كمحترف</span>
+        <h3>🧠 النواة المعرفية — Mental Models · Mnemonics · Active Recall</h3>
+        <div class="ql-cog-sub">تعلّم أسرع × احتفاظ أطول × قرارات أفضل — استند إلى Cognitive Load Theory (Sweller) وSpaced Repetition (Ebbinghaus).</div>
+
+        <div class="ql-cog-grid">
+          <div class="ql-cog-cell">
+            <div class="ql-cog-tag">🧩 Mental Model</div>
+            <div class="ql-cog-title">Pareto في Debug — 80/20</div>
+            <div class="ql-cog-body">80% من الـ bugs تأتي من 20% من الكود (عادةً I/O boundaries، error handling، concurrency). ابدأ فحصك من هناك لا من الـ UI.</div>
+          </div>
+          <div class="ql-cog-cell">
+            <div class="ql-cog-tag">🧩 Mental Model</div>
+            <div class="ql-cog-title">Second-Order Thinking</div>
+            <div class="ql-cog-body">قبل أي قرار تقني اسأل: «ثم ماذا؟» — إضافة index يُسرّع القراءة → يُبطئ الكتابة → يزيد حجم DB → يرفع فاتورة الـ backup. فكّر بالموجة لا بالنقطة.</div>
+          </div>
+          <div class="ql-cog-cell">
+            <div class="ql-cog-tag">🔤 Mnemonic</div>
+            <div class="ql-cog-title">SOLID</div>
+            <div class="ql-cog-body"><strong>S</strong>ingle · <strong>O</strong>pen/Closed · <strong>L</strong>iskov · <strong>I</strong>nterface Seg. · <strong>D</strong>ependency Inv. — احفظها كجملة: «سامي يفتح ليسكوف لصاحب الواجهة داخلاً».</div>
+          </div>
+          <div class="ql-cog-cell">
+            <div class="ql-cog-tag">🔤 Mnemonic</div>
+            <div class="ql-cog-title">ACID للـ Databases</div>
+            <div class="ql-cog-body"><strong>A</strong>tomicity (كلها أو لا شيء) · <strong>C</strong>onsistency (قواعد سليمة) · <strong>I</strong>solation (معاملات لا تتعارض) · <strong>D</strong>urability (بعد commit محفوظ دائماً).</div>
+          </div>
+          <div class="ql-cog-cell">
+            <div class="ql-cog-tag">🔤 Mnemonic</div>
+            <div class="ql-cog-title">HTTP Codes — 2/3/4/5</div>
+            <div class="ql-cog-body"><strong>2xx</strong> نجاح · <strong>3xx</strong> تحويل · <strong>4xx</strong> غلطة العميل · <strong>5xx</strong> غلطة السيرفر. لا تُرسل 200 مع body فيه error — هذا خيانة للعقد.</div>
+          </div>
+          <div class="ql-cog-cell">
+            <div class="ql-cog-tag">🧩 Mental Model</div>
+            <div class="ql-cog-title">Make It Work → Make It Right → Make It Fast</div>
+            <div class="ql-cog-body">Kent Beck. معظم المبرمجين يحاولون الثلاثة معاً ويفشلون. اعمل أولاً، نظّف ثانياً، حسّن الأداء أخيراً — <em>إن لزم</em>.</div>
+          </div>
+        </div>
+
+        <div style="margin-top:18px;display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+          <div class="ql-recall" onclick="this.classList.toggle('open')">
+            <div class="ql-recall-q">⚡ Active Recall #1 — اذكر قبل القراءة</div>
+            <span class="ql-recall-hint">ما الفرق بين Authentication و Authorization؟ استرجع ثم اضغط.</span>
+            <div class="ql-recall-a"><strong style="color:var(--accent);">AuthN</strong> = من أنت (login). <strong style="color:var(--accent);">AuthZ</strong> = ماذا يحق لك (permissions). AuthN تأتي أولاً دائماً. JWT يحمل هوية (AuthN)، والأدوار داخله تُستخدم للـ AuthZ. اخلطهما = ثغرة أمنية.</div>
+          </div>
+          <div class="ql-recall" onclick="this.classList.toggle('open')">
+            <div class="ql-recall-q">⚡ Active Recall #2 — اذكر قبل القراءة</div>
+            <span class="ql-recall-hint">متى تستخدم SQL ومتى NoSQL؟ استرجع ثم اضغط.</span>
+            <div class="ql-recall-a"><strong style="color:var(--accent);">SQL</strong>: علاقات معقدة، معاملات مالية، تكامل صارم (ACID). <strong style="color:var(--accent);">NoSQL</strong>: مقياس أفقي ضخم، schema متغير، read-heavy بصيغ document/key-value. القاعدة: ابدأ بـ SQL حتى تُثبت احتياجاً لـ NoSQL — ليس العكس.</div>
+          </div>
+          <div class="ql-recall" onclick="this.classList.toggle('open')">
+            <div class="ql-recall-q">⚡ Active Recall #3 — اذكر قبل القراءة</div>
+            <span class="ql-recall-hint">ماذا يفعل Circuit Breaker؟ ومتى يكون مفتوحاً/مغلقاً/نصف؟</span>
+            <div class="ql-recall-a"><strong style="color:var(--accent);">Closed</strong> = يمر الطلب طبيعي. بعد N فشل → <strong style="color:var(--accent);">Open</strong> = يرفض فوراً دون محاولة (يحمي الـ downstream من الإرهاق). بعد timeout → <strong style="color:var(--accent);">Half-Open</strong> = يسمح بطلب واحد تجريبي. إذا نجح → Closed. إذا فشل → Open مرة أخرى.</div>
+          </div>
+          <div class="ql-recall" onclick="this.classList.toggle('open')">
+            <div class="ql-recall-q">⚡ Active Recall #4 — اذكر قبل القراءة</div>
+            <span class="ql-recall-hint">ما هو N+1 Query Problem؟ وكيف تحلّه؟</span>
+            <div class="ql-recall-a"><strong style="color:var(--accent);">المشكلة:</strong> استعلام واحد يُرجع N صفوف، ثم تُنفّذ استعلاماً لكل صف (عادة داخل loop). النتيجة: N+1 استعلامات. <strong style="color:var(--accent);">الحل:</strong> JOIN أو eager loading (<code>.includes()</code> في Rails، <code>.prefetch_related()</code> في Django، populate في Mongoose). مؤشر الكشف: monitoring يُظهر استعلامات متشابهة بأعداد خطية مع حجم البيانات.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BLOCK H: Dilemma Lab — Good / Professional / Catastrophic -->
+      <div style="margin:28px 0 14px;">
+        <span class="ql-eyebrow"><span class="dot"></span>DILEMMA LAB · HIGH-STAKES SIM</span>
+        <div style="font-size:20px;font-weight:900;color:var(--text);letter-spacing:-0.3px;">BLOCK H — معضلات الإنتاج — ثلاثة خيارات، واحد احترافي</div>
+        <div style="font-size:12.5px;color:var(--text-muted);line-height:1.85;max-width:780px;">كل سيناريو أزمة حقيقية. اختر — ثم اقرأ العواقب.</div>
+      </div>
+
+      <div class="ql-glass" style="padding:22px 24px;margin-bottom:20px;">
+        <div style="font-size:13px;font-weight:800;color:var(--text);margin-bottom:6px;">🚨 السيناريو #1 — اكتشفت ثغرة SQL Injection في Production</div>
+        <div style="font-size:12.5px;color:var(--text-muted);line-height:1.85;">الجمعة الساعة 5 مساءً. أنت وحدك. مدير الأمن في إجازة. الثغرة تكشف بيانات عملاء. ماذا تفعل؟</div>
+        <div class="ql-dilemma">
+          <div class="ql-dilemma-opt good"><span class="lvl">جيد</span><div class="hd">تُصلح الثغرة وتُرسل إيميلاً يوم الإثنين</div><div class="bd">يُوقف النزيف لكنه يُخفي خطراً كبيراً. إذا كُشفت الثغرة خلال العطلة — ستكون مسؤوليتك لأنك علمت ولم تُصعّد.</div></div>
+          <div class="ql-dilemma-opt pro"><span class="lvl">احترافي</span><div class="hd">deploy hotfix + تصعيد فوري + توثيق كامل</div><div class="bd">hotfix الآن، رسالة للقائمة الأمنية، timeline كامل مكتوب، log review لمعرفة إن كانت استُغلّت. الشفافية تحميك قانونياً ومهنياً.</div></div>
+          <div class="ql-dilemma-opt bad"><span class="lvl">كارثي</span><div class="hd">تصمت وتنتظر الإثنين</div><div class="bd">GDPR / PDPL تفرض إبلاغاً خلال 72h. الصمت قد يُكلّف غرامات بالملايين + وظيفتك + سمعة الشركة.</div></div>
+        </div>
+      </div>
+
+      <div class="ql-glass" style="padding:22px 24px;margin-bottom:20px;">
+        <div style="font-size:13px;font-weight:800;color:var(--text);margin-bottom:6px;">🚨 السيناريو #2 — CTO يطلب «حذف logs القديمة لتوفير التكلفة»</div>
+        <div style="font-size:12.5px;color:var(--text-muted);line-height:1.85;">logs عمرها سنة. يُقال أنها تُكلف 2000$ شهرياً. لكن فيها بيانات معاملات مالية.</div>
+        <div class="ql-dilemma">
+          <div class="ql-dilemma-opt good"><span class="lvl">جيد</span><div class="hd">تحذف وتُخبر CTO بعد التنفيذ</div><div class="bd">طاعة فورية. لكن فقدان logs مالية قد يُخالف لوائح الاحتفاظ (غالباً 7-10 سنوات).</div></div>
+          <div class="ql-dilemma-opt pro"><span class="lvl">احترافي</span><div class="hd">ترفع طلب رسمي وتقترح أرشفة باردة</div><div class="bd">«قبل التنفيذ: ما اللائحة المطبّقة؟ أقترح نقلها إلى Glacier — التكلفة 10% فقط، وتبقى متاحة قانونياً.» — حلّ التكلفة بدون خرق.</div></div>
+          <div class="ql-dilemma-opt bad"><span class="lvl">كارثي</span><div class="hd">تحذف كل شيء صامتاً</div><div class="bd">بعد 6 أشهر تدقيق مالي يطلب سجلات — لا توجد. المسؤولية تقع عليك لأن الأمر لم يُوثّق.</div></div>
+        </div>
+      </div>
+
+      <div class="ql-glass" style="padding:22px 24px;margin-bottom:20px;">
+        <div style="font-size:13px;font-weight:800;color:var(--text);margin-bottom:6px;">🚨 السيناريو #3 — زميل يكتب كود مُشفَّر بمفتاح ثابت (hardcoded) للسرعة</div>
+        <div style="font-size:12.5px;color:var(--text-muted);line-height:1.85;">يقول: «نُصلحه لاحقاً، التسليم غداً.» الـ PR ينتظر موافقتك.</div>
+        <div class="ql-dilemma">
+          <div class="ql-dilemma-opt good"><span class="lvl">جيد</span><div class="hd">ترفض وتقترح استخدام KMS</div><div class="bd">صحيح تقنياً لكن يُعطّل التسليم. قد يُفسّر كعرقلة.</div></div>
+          <div class="ql-dilemma-opt pro"><span class="lvl">احترافي</span><div class="hd">توافق مشروطة + tech-debt ticket + مراجعة مع الفريق</div><div class="bd">«موافق بشرط: افتح ticket بأولوية عالية، وأنا وأنت نُصلحه الأسبوع القادم. أرسل رسالة للفريق أن المفتاح سيُدوّر.» — تحقّق التسليم بدون إنكار المشكلة.</div></div>
+          <div class="ql-dilemma-opt bad"><span class="lvl">كارثي</span><div class="hd">توافق صامتاً لتجنّب الإحراج</div><div class="bd">المفتاح يُسرَّب في repo عام → اختراق → تحقيق داخلي. اسمك على الـ approval.</div></div>
+        </div>
+      </div>
+
     </section><!-- /page-programming -->
 
 
@@ -8702,6 +9620,396 @@
               <div class="obj-section-text">Face-Saving: حتى لو كان مُزوِّرًا، إعطاؤه "مخرج" بدون اتهام يمنع التصعيد. المحترف يحمي المؤسسة بهدوء لا بمواجهة.</div>
             </div>
           </div>
+        </div>
+      </div>
+
+      <!-- ═══════════════════════════════════════════════════════════
+           QUANTUM LEAP v12.2 — Accounting Precision Expansion
+           (Behavioral Finance · IFRS · Fraud Detection · CBT)
+      ═══════════════════════════════════════════════════════════ -->
+
+      <!-- BLOCK Q1: Behavioral Finance -->
+      <div style="margin:28px 0 14px;">
+        <span class="ql-eyebrow"><span class="dot"></span>MODULE · BEHAVIORAL FINANCE</span>
+        <div style="font-size:20px;font-weight:900;color:var(--text);letter-spacing:-0.3px;">ELITE BLOCK — التمويل السلوكي — الانحيازات التي تكلّف ملايين</div>
+        <div style="font-size:12.5px;color:var(--text-muted);line-height:1.85;max-width:780px;">الأرقام لا تكذب — لكن البشر يقرؤونها. <em>Kahneman &amp; Tversky · Prospect Theory · 1979</em> + <em>Thaler · Nobel Economics 2017</em> — كيف يخدع عقلك المحاسبَ داخلك.</div>
+      </div>
+
+      <div class="ql-geo-grid" style="margin-bottom:28px;">
+
+        <div class="ql-glass ql-float span-6" style="padding:22px 24px;">
+          <div style="font-size:11px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:#F59E0B;margin-bottom:8px;">⚓ Anchoring Bias</div>
+          <div style="font-size:14px;font-weight:800;color:var(--text);margin-bottom:8px;">الرقم الأول يُغيّر الحكم</div>
+          <div style="font-size:12.5px;color:var(--text-muted);line-height:1.85;">في التسويات، أول رقم يُذكَر يُصبح «مرجعاً» نفسياً — حتى لو كان عشوائياً. التدقيق المحترف يبدأ بالبيانات الأصلية لا بالأرقام المُقدَّمة. <strong style="color:var(--text);">الدرع:</strong> احسب مستقلاً قبل رؤية الرقم المتوقع. ثم قارن.</div>
+        </div>
+
+        <div class="ql-glass ql-float ql-accent-violet span-6" style="padding:22px 24px;">
+          <div style="font-size:11px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:#8B5CF6;margin-bottom:8px;">💸 Sunk Cost Fallacy</div>
+          <div style="font-size:14px;font-weight:800;color:var(--text);margin-bottom:8px;">المال المدفوع لا يُسترد بالعناد</div>
+          <div style="font-size:12.5px;color:var(--text-muted);line-height:1.85;">المؤسسة استثمرت 2M في نظام فاشل. «يجب أن نستمر — وإلا ضاع كل شيء!» — خطأ. الـ 2M ضاعت بالفعل. القرار المستقبلي يُبنى على العائد المستقبلي لا التكلفة الغارقة. المحاسب الجيد يُذكّر الإدارة بهذا.</div>
+        </div>
+
+        <div class="ql-glass ql-float span-6" style="padding:22px 24px;">
+          <div style="font-size:11px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:#EF4444;margin-bottom:8px;">🔒 Loss Aversion في الميزانية</div>
+          <div style="font-size:14px;font-weight:800;color:var(--text);margin-bottom:8px;">خسارة 10K تؤلم ضِعف فرحة ربح 10K</div>
+          <div style="font-size:12.5px;color:var(--text-muted);line-height:1.85;">الإدارات تحتفظ بأقسام خاسرة خوفاً من «اعتراف» بالخسارة — ويزيد النزيف. المعالجة المحاسبية تُظهر الألم بوضوح (شطب) — لأن الاستمرار الكاذب أسوأ.</div>
+        </div>
+
+        <div class="ql-glass ql-float ql-accent-amber span-6" style="padding:22px 24px;">
+          <div style="font-size:11px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:#22C55E;margin-bottom:8px;">🧮 Mental Accounting</div>
+          <div style="font-size:14px;font-weight:800;color:var(--text);margin-bottom:8px;">المال ليس لونه مختلفاً</div>
+          <div style="font-size:12.5px;color:var(--text-muted);line-height:1.85;">نُنفق «الراتب» بحذر و«المكافأة» ببذخ — رغم أن الريال من الإثنين واحد. هذا الانحياز يُفسّر لماذا تشعر الشركات أن «الإيرادات غير المتوقعة» ممكن هدرها. <strong style="color:var(--text);">المحاسب الاحترافي</strong> يُذكّر: كل ريال لونه أخضر.</div>
+        </div>
+
+        <div class="ql-glass ql-float span-12" style="padding:22px 24px;">
+          <div style="font-size:11px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:#06B6D4;margin-bottom:8px;">🎯 Overconfidence في التوقعات</div>
+          <div style="font-size:12.5px;color:var(--text-muted);line-height:1.85;">المديرون يتوقعون عوائد بدقة 95% — الواقع 40-60%. <strong style="color:var(--text);">تقنية Pre-mortem (Kahneman):</strong> قبل تنفيذ أي قرار مالي، اسأل: «تخيّل أن القرار فشل بعد سنة. اكتب 5 أسباب لماذا فشل.» هذا يكشف مخاطر لا يراها الحدس.</div>
+        </div>
+
+      </div>
+
+      <!-- BLOCK Q2: IFRS Standards -->
+      <div style="margin:28px 0 14px;">
+        <span class="ql-eyebrow"><span class="dot"></span>MODULE · IFRS STANDARDS</span>
+        <div style="font-size:20px;font-weight:900;color:var(--text);letter-spacing:-0.3px;">ELITE BLOCK — معايير IFRS الأساسية — قواعد الدقة العالمية</div>
+        <div style="font-size:12.5px;color:var(--text-muted);line-height:1.85;max-width:780px;">IFRS (International Financial Reporting Standards) — اللغة المحاسبية العالمية. 140+ دولة تعتمدها. جهلها = قوائم مالية مرفوضة من المدققين والبنوك.</div>
+      </div>
+
+      <div class="psych-accordion" style="margin-bottom:28px;">
+
+        <div class="psych-acc-item open">
+          <div class="psych-acc-header" onclick="this.closest('.psych-acc-item').classList.toggle('open')">
+            <div class="psych-acc-emoji">📊</div>
+            <div class="psych-acc-title">
+              <div class="psych-acc-name">IFRS 15 — إثبات الإيرادات · قاعدة الخطوات الخمس</div>
+              <div class="psych-acc-ref">IASB · Revenue from Contracts with Customers · 2018</div>
+            </div>
+            <div class="psych-acc-badges"><span class="tag accent">الأهم</span></div>
+            <svg class="psych-acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+          <div class="psych-acc-body">
+            <div class="psych-acc-grid">
+              <div class="psych-info-block full-width">
+                <div class="psych-info-label">الخطوات الخمس للاعتراف بالإيراد</div>
+                <div class="psych-info-text">
+                  <strong style="color:var(--text);">1) تحديد العقد</strong> مع العميل (موافقة، حقوق، شروط دفع).<br>
+                  <strong style="color:var(--text);">2) تحديد التزامات الأداء</strong> داخل العقد (كل سلعة/خدمة مُميّزة).<br>
+                  <strong style="color:var(--text);">3) تحديد سعر المعاملة</strong> (شاملاً المتغير والقابل للاستراد).<br>
+                  <strong style="color:var(--text);">4) توزيع السعر على الالتزامات</strong> بنسبة القيم العادلة المستقلة.<br>
+                  <strong style="color:var(--text);">5) الاعتراف بالإيراد</strong> عند (أو مع) الوفاء بكل التزام — لا قبل.
+                </div>
+              </div>
+              <div class="psych-warning-block">
+                <div class="psych-warning-icon">⚠️</div>
+                <div class="psych-warning-text"><strong>الخطأ الأشهر:</strong> الاعتراف بالإيراد عند التوقيع لا عند التسليم. شركات سقطت بسبب هذا (Enron, WorldCom). إذا شككت — لا تعترف.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="psych-acc-item">
+          <div class="psych-acc-header" onclick="this.closest('.psych-acc-item').classList.toggle('open')">
+            <div class="psych-acc-emoji">🏢</div>
+            <div class="psych-acc-title">
+              <div class="psych-acc-name">IFRS 16 — الإيجارات على الميزانية</div>
+              <div class="psych-acc-ref">IASB · Leases · 2019</div>
+            </div>
+            <div class="psych-acc-badges"><span class="tag blue">ثورة محاسبية</span></div>
+            <svg class="psych-acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+          <div class="psych-acc-body">
+            <div class="psych-acc-grid">
+              <div class="psych-info-block full-width">
+                <div class="psych-info-label">ما الذي تغيّر؟</div>
+                <div class="psych-info-text">قبل 2019: الإيجار «التشغيلي» كان خارج الميزانية (off-balance-sheet). الشركات أخفت تريليونات من الالتزامات. <strong style="color:var(--text);">IFRS 16:</strong> كل إيجار &gt; 12 شهراً يُعترف به كـ <em>Right-of-Use Asset</em> + <em>Lease Liability</em> على الميزانية. شفافية حقيقية.</div>
+              </div>
+              <div class="psych-info-block">
+                <div class="psych-info-label">📌 التأثير العملي</div>
+                <div class="psych-info-text">ميزانيات المطاعم، الطيران، التجزئة انتفخت 30-60%. نسب الديون المالية تغيّرت. تحليلك يجب أن يعكس الواقع الجديد.</div>
+              </div>
+              <div class="psych-info-block">
+                <div class="psych-info-label">✅ استثناءات</div>
+                <div class="psych-info-text">إيجار قصير (&lt;12 شهر) أو أصول منخفضة القيمة (&lt;5000$) — يمكن معالجتها كمصاريف مباشرة. لا تُعقّد بلا داعٍ.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="psych-acc-item">
+          <div class="psych-acc-header" onclick="this.closest('.psych-acc-item').classList.toggle('open')">
+            <div class="psych-acc-emoji">💳</div>
+            <div class="psych-acc-title">
+              <div class="psych-acc-name">IFRS 9 — الخسائر الائتمانية المتوقعة (ECL)</div>
+              <div class="psych-acc-ref">IASB · Financial Instruments · 2018</div>
+            </div>
+            <div class="psych-acc-badges"><span class="tag yellow">بنوك وتمويل</span></div>
+            <svg class="psych-acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+          <div class="psych-acc-body">
+            <div class="psych-acc-grid">
+              <div class="psych-info-block full-width">
+                <div class="psych-info-label">الفكرة الثورية</div>
+                <div class="psych-info-text">قبل 2018: تُخصَّص مخصصات عند حدوث الخسارة (Incurred Loss). IFRS 9 يطلب تخصيصها <strong style="color:var(--text);">قبل حدوثها</strong> — بناءً على احتمال الخسارة المستقبلية. ثلاث مراحل: Stage 1 (12-month ECL)، Stage 2 (lifetime ECL)، Stage 3 (impaired).</div>
+              </div>
+              <div class="psych-info-block">
+                <div class="psych-info-label">🧠 التطبيق</div>
+                <div class="psych-info-text">احسب PD (احتمال التعثر) × LGD (نسبة الخسارة) × EAD (التعرض). ثلاث متغيرات — والإفصاح عن كل افتراض إلزامي.</div>
+              </div>
+              <div class="psych-info-block">
+                <div class="psych-info-label">🔥 درس COVID</div>
+                <div class="psych-info-text">البنوك التي طبّقته جيداً رأت الأزمة قادمة وخصّصت مبكراً. التي ماطلت — تكبّدت خسائر أكبر لاحقاً.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="psych-acc-item">
+          <div class="psych-acc-header" onclick="this.closest('.psych-acc-item').classList.toggle('open')">
+            <div class="psych-acc-emoji">💎</div>
+            <div class="psych-acc-title">
+              <div class="psych-acc-name">IAS 36 — انخفاض قيمة الأصول (Impairment)</div>
+              <div class="psych-acc-ref">IASB · Impairment of Assets</div>
+            </div>
+            <div class="psych-acc-badges"><span class="tag red">مهم للمدققين</span></div>
+            <svg class="psych-acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+          <div class="psych-acc-body">
+            <div class="psych-acc-grid">
+              <div class="psych-info-block full-width">
+                <div class="psych-info-label">القاعدة الذهبية</div>
+                <div class="psych-info-text">الأصل لا يُقيّم في الميزانية بأكثر من <strong style="color:var(--text);">القيمة القابلة للاسترداد</strong> (الأعلى بين Fair Value - Costs to Sell و Value in Use). إذا القيمة الدفترية &gt; القيمة القابلة للاسترداد = اعترف بخسارة انخفاض <em>فوراً</em>. الشهرة (Goodwill) لا ترجع بعد شطبها — قرار نهائي.</div>
+              </div>
+              <div class="psych-warning-block">
+                <div class="psych-warning-icon">⚠️</div>
+                <div class="psych-warning-text">من أهم مؤشرات الاحتيال: شركة ترفض الاعتراف بالانخفاض رغم مؤشرات واضحة. «التأجيل» هنا = تحايل.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- BLOCK Q3: Forensic Accounting — كشف التلاعب -->
+      <div style="margin:28px 0 14px;">
+        <span class="ql-eyebrow"><span class="dot"></span>MODULE · FORENSIC ACCOUNTING</span>
+        <div style="font-size:20px;font-weight:900;color:var(--text);letter-spacing:-0.3px;">ELITE BLOCK — محاكاة اكتشاف التلاعب المالي</div>
+        <div style="font-size:12.5px;color:var(--text-muted);line-height:1.85;max-width:780px;">أدوات المحاسب الجنائي. <em>Beneish M-Score (1999)</em>، <em>Benford's Law</em>، وثلاثية الاحتيال لـ Donald Cressey.</div>
+      </div>
+
+      <div class="ql-glass" style="padding:24px 28px;margin-bottom:22px;">
+        <div style="font-size:13px;font-weight:800;color:var(--text);margin-bottom:6px;">🔺 Fraud Triangle — ثلاثية الاحتيال · Cressey 1953</div>
+        <div style="font-size:12.5px;color:var(--text-muted);line-height:1.85;margin-bottom:14px;">كل احتيال يحتاج ثلاثة شروط مجتمعة. إزالة واحد = إيقاف الاحتيال.</div>
+        <div class="ql-geo-grid">
+          <div class="span-4" style="padding:14px 16px;background:rgba(239,68,68,0.06);border:1px solid rgba(239,68,68,0.2);border-radius:var(--radius-md);">
+            <div style="font-size:12px;font-weight:800;color:#EF4444;margin-bottom:6px;">🔥 الضغط (Pressure)</div>
+            <div style="font-size:12px;color:var(--text-muted);line-height:1.8;">ديون شخصية، إدمان، متطلبات مالية قاهرة، ضغط من المساهمين لتحقيق أرقام. <strong style="color:var(--text);">الكشف:</strong> موظف يتصرّف فوق مستوى دخله فجأة.</div>
+          </div>
+          <div class="span-4" style="padding:14px 16px;background:rgba(245,158,11,0.06);border:1px solid rgba(245,158,11,0.2);border-radius:var(--radius-md);">
+            <div style="font-size:12px;font-weight:800;color:#F59E0B;margin-bottom:6px;">🚪 الفرصة (Opportunity)</div>
+            <div style="font-size:12px;color:var(--text-muted);line-height:1.8;">ضعف الرقابة، صلاحيات غير مُفصّلة، غياب Segregation of Duties، تدقيق سطحي. <strong style="color:var(--text);">الدرع:</strong> Four-Eyes Principle + rotation + audit trails.</div>
+          </div>
+          <div class="span-4" style="padding:14px 16px;background:rgba(139,92,246,0.06);border:1px solid rgba(139,92,246,0.2);border-radius:var(--radius-md);">
+            <div style="font-size:12px;font-weight:800;color:#8B5CF6;margin-bottom:6px;">🎭 التبرير (Rationalization)</div>
+            <div style="font-size:12px;color:var(--text-muted);line-height:1.8;">«سأُعيده لاحقاً»، «الشركة تستحقه مني»، «الجميع يفعلها». الذهن يُبرّر الفعل قبل القيام به. <strong style="color:var(--text);">الكشف:</strong> مراقبة التذمّر المستمر.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ql-glass" style="padding:22px 26px;margin-bottom:28px;">
+        <div style="font-size:13px;font-weight:800;color:var(--text);margin-bottom:6px;">🔍 Benford's Law — قانون الرقم الأول</div>
+        <div style="font-size:12.5px;color:var(--text-muted);line-height:1.85;margin-bottom:14px;">في البيانات الطبيعية، الأرقام التي تبدأ بـ <strong>1</strong> تظهر بنسبة ~30.1%، بـ <strong>2</strong> ~17.6%، بـ <strong>9</strong> فقط 4.6%. حين يُلفّق البشر أرقاماً — يُوزّعونها «عادلة» (10% لكل رقم). <strong style="color:var(--text);">الفجوة عن القانون = جرس إنذار.</strong></div>
+        <div style="padding:12px 14px;background:linear-gradient(135deg,rgba(245,158,11,0.08),rgba(239,68,68,0.05));border:1px solid rgba(245,158,11,0.22);border-radius:var(--radius-sm);">
+          <div style="font-size:11px;font-weight:800;color:#F59E0B;margin-bottom:4px;letter-spacing:1.3px;text-transform:uppercase;">🧪 محاكاة: اكتشف الاحتيال</div>
+          <div style="font-size:12px;color:var(--text);line-height:1.8;">وصلتك 500 فاتورة من مورّد. الأرقام تبدأ بـ <code style="color:var(--accent);">1→12%</code>, <code style="color:var(--accent);">4→22%</code>, <code style="color:var(--accent);">5→19%</code>. هل تشك؟ <strong style="color:#EF4444;">نعم</strong> — التوزيع ضد بنفورد. الاحتمال: أرقام مُلفّقة للبقاء تحت حد الموافقة (4999 بدلاً من 5000).</div>
+        </div>
+      </div>
+
+      <!-- Red Flags Table -->
+      <div class="card" style="margin-bottom:26px;padding:0;overflow:hidden;">
+        <div style="padding:16px 22px;border-bottom:1px solid var(--border);background:var(--surface-2);">
+          <div style="font-size:13px;font-weight:800;color:var(--text);">🚩 Red Flags — مؤشرات التلاعب التي يعرفها المحاسب الجنائي</div>
+        </div>
+        <table class="data-table">
+          <thead>
+            <tr><th>المؤشر</th><th>ما الذي يعنيه</th><th>الإجراء المحترف</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td style="color:var(--text);font-weight:600;">DSO يرتفع بشدة</td>
+              <td style="color:var(--text-muted);font-size:12px;">الذمم المدينة تنمو أسرع من الإيرادات — ربما إيرادات وهمية</td>
+              <td style="color:#22C55E;font-size:12px;">راجع عينة عشوائية من العقود والتسليمات الفعلية</td>
+            </tr>
+            <tr>
+              <td style="color:var(--text);font-weight:600;">فرق بين Revenue و Cash</td>
+              <td style="color:var(--text-muted);font-size:12px;">الأرباح تنمو بدون تدفق نقدي مماثل = ربح ورقي</td>
+              <td style="color:#22C55E;font-size:12px;">ركّز على Cash Flow Statement — الحقيقة هناك</td>
+            </tr>
+            <tr>
+              <td style="color:var(--text);font-weight:600;">قيود عكسية نهاية الشهر</td>
+              <td style="color:var(--text-muted);font-size:12px;">قيود تُضاف يوم 30 وتُعكس يوم 1 — تُجمّل نهاية الفترة</td>
+              <td style="color:#22C55E;font-size:12px;">راجع قيود الأيام الخمسة الأخيرة من كل شهر</td>
+            </tr>
+            <tr>
+              <td style="color:var(--text);font-weight:600;">Goodwill ضخم دون شطب</td>
+              <td style="color:var(--text-muted);font-size:12px;">شركة مستحوذ عليها تفشل ولا يُعترف بالانخفاض</td>
+              <td style="color:#22C55E;font-size:12px;">IAS 36: اختبار سنوي إجباري — اطلب تقرير التقييم</td>
+            </tr>
+            <tr>
+              <td style="color:var(--text);font-weight:600;">موظف يرفض إجازته</td>
+              <td style="color:var(--text-muted);font-size:12px;">الاحتيال يحتاج حضوراً يومياً لإخفائه — الإجازة تفضحه</td>
+              <td style="color:#22C55E;font-size:12px;">سياسة Mandatory Vacation 10 أيام متواصلة على الأقل</td>
+            </tr>
+            <tr>
+              <td style="color:var(--text);font-weight:600;">مورّد بعنوان سكني</td>
+              <td style="color:var(--text-muted);font-size:12px;">Shell Company — شركة وهمية لتمرير فواتير مزيّفة</td>
+              <td style="color:#22C55E;font-size:12px;">تحقّق من السجل التجاري + زيارة ميدانية مفاجئة</td>
+            </tr>
+            <tr>
+              <td style="color:var(--text);font-weight:600;">فواتير بأرقام «تحت الحد»</td>
+              <td style="color:var(--text-muted);font-size:12px;">4,990 بدل 5,000 لتجنّب موافقة المدير</td>
+              <td style="color:#22C55E;font-size:12px;">حلّل توزيع الفواتير قرب عتبات الموافقة</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- ─────────── Cognitive Core — Accounting ─────────── -->
+      <div class="ql-cognitive" style="margin-bottom:26px;">
+        <span class="ql-eyebrow"><span class="dot"></span>COGNITIVE CORE · كيف يفكّر المحاسب النخبوي</span>
+        <h3>🧠 النواة المعرفية — Mental Models · Mnemonics · Active Recall</h3>
+        <div class="ql-cog-sub">الأرقام تحكي قصصاً — مهمتك ألا تُخدع، وألا تخدع.</div>
+
+        <div class="ql-cog-grid">
+          <div class="ql-cog-cell">
+            <div class="ql-cog-tag">🧩 Mental Model</div>
+            <div class="ql-cog-title">Follow the Cash</div>
+            <div class="ql-cog-body">«الأرباح رأي، النقد حقيقة.» الميزانية وقائمة الدخل قابلة للتجميل — قائمة التدفقات النقدية أصعب. ابدأ دائماً من Cash Flow.</div>
+          </div>
+          <div class="ql-cog-cell">
+            <div class="ql-cog-tag">🧩 Mental Model</div>
+            <div class="ql-cog-title">Substance Over Form</div>
+            <div class="ql-cog-body">العقد يقول «بيع» — الجوهر «قرض». المعايير تُلزمك بتصنيف المعاملة حسب جوهرها لا شكلها القانوني. أغلب الفضائح بدأت من هذا الخط.</div>
+          </div>
+          <div class="ql-cog-cell">
+            <div class="ql-cog-tag">🔤 Mnemonic</div>
+            <div class="ql-cog-title">DEAL-R · القيد المزدوج</div>
+            <div class="ql-cog-body"><strong>D</strong>ebits زيادة: <strong>E</strong>xpenses · <strong>A</strong>ssets · <strong>L</strong>osses. Credits زيادة: <strong>R</strong>evenues · Equity · Liabilities · Gains. حفظه = نصف المحاسبة.</div>
+          </div>
+          <div class="ql-cog-cell">
+            <div class="ql-cog-tag">🔤 Mnemonic</div>
+            <div class="ql-cog-title">GAAP · ABCDE</div>
+            <div class="ql-cog-body"><strong>A</strong>ccrual · <strong>B</strong>usiness Entity · <strong>C</strong>onsistency · <strong>D</strong>isclosure · <strong>E</strong>ntity Going Concern. لا تعترف بإيراد لم يُكتَسب. لا تخلط مال الشركة بالشخصي.</div>
+          </div>
+          <div class="ql-cog-cell">
+            <div class="ql-cog-tag">🔤 Mnemonic</div>
+            <div class="ql-cog-title">Fraud Triangle · P-O-R</div>
+            <div class="ql-cog-body"><strong>P</strong>ressure · <strong>O</strong>pportunity · <strong>R</strong>ationalization — الثلاثة = احتمال احتيال مرتفع. أزل واحداً = كسرت المثلث.</div>
+          </div>
+          <div class="ql-cog-cell">
+            <div class="ql-cog-tag">🧩 Mental Model</div>
+            <div class="ql-cog-title">Materiality</div>
+            <div class="ql-cog-body">الخطأ «جوهري» حين يُغيّر قرار مستخدم القوائم. لا تُضيّع وقتك على 50 ريال في شركة بمليارات — لكن لا تتهاون في 50 ريال في مصنع صغير.</div>
+          </div>
+        </div>
+
+        <div style="margin-top:18px;display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+          <div class="ql-recall" onclick="this.classList.toggle('open')">
+            <div class="ql-recall-q">⚡ Active Recall #1</div>
+            <span class="ql-recall-hint">ما الفرق بين FIFO و Weighted Average للمخزون؟</span>
+            <div class="ql-recall-a"><strong style="color:var(--accent);">FIFO:</strong> الأول يُصرَف أولاً. في تضخّم = تكلفة بضاعة مباعة منخفضة = ربح أعلى ظاهرياً + ضريبة أعلى. <strong style="color:var(--accent);">Weighted Avg:</strong> متوسط تكاليف فترة. أبسط وأقل تقلّباً. <strong style="color:var(--accent);">LIFO محظور</strong> في IFRS. اختيار الطريقة يجب أن يكون متّسقاً.</div>
+          </div>
+          <div class="ql-recall" onclick="this.classList.toggle('open')">
+            <div class="ql-recall-q">⚡ Active Recall #2</div>
+            <span class="ql-recall-hint">متى يُعترف بالإيراد في عقد 12 شهراً مدفوع مُقدماً؟</span>
+            <div class="ql-recall-a">ليس عند استلام النقد. IFRS 15: يُسجَّل النقد كـ <strong style="color:var(--accent);">Deferred Revenue (التزام)</strong> ثم يُعترف به كإيراد تدريجياً مع الوفاء بالالتزام (1/12 كل شهر). عكس ذلك = تضخيم الإيراد = خرق صريح.</div>
+          </div>
+          <div class="ql-recall" onclick="this.classList.toggle('open')">
+            <div class="ql-recall-q">⚡ Active Recall #3</div>
+            <span class="ql-recall-hint">Depreciation vs Amortization — ما الفرق؟</span>
+            <div class="ql-recall-a"><strong style="color:var(--accent);">Depreciation</strong> = الأصول الملموسة (مباني، معدّات). <strong style="color:var(--accent);">Amortization</strong> = الأصول غير الملموسة (براءات، تراخيص). الاثنان يوزّعان التكلفة على العمر الإنتاجي. الأرض <em>لا</em> تُستهلك (عمر غير محدود).</div>
+          </div>
+          <div class="ql-recall" onclick="this.classList.toggle('open')">
+            <div class="ql-recall-q">⚡ Active Recall #4</div>
+            <span class="ql-recall-hint">ما خطوات Bank Reconciliation السليمة؟</span>
+            <div class="ql-recall-a">1) ابدأ برصيد كشف البنك. 2) أضف الإيداعات في الطريق (Deposits in Transit). 3) اطرح الشيكات المعلّقة (Outstanding Checks). 4) قارن مع رصيد الدفاتر بعد تعديل: رسوم بنكية، فوائد، شيكات مرتدة. 5) الرصيدان يجب أن يتطابقا — وإلا هناك خطأ (أو احتيال).</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BLOCK Q4: CBT للكاشير — ضغط لحظة القرار -->
+      <div style="margin:28px 0 14px;">
+        <span class="ql-eyebrow"><span class="dot"></span>MODULE · CBT FOR CASHIERS</span>
+        <div style="font-size:20px;font-weight:900;color:var(--text);letter-spacing:-0.3px;">ELITE BLOCK — إدارة الأفكار تحت ضغط الدرج</div>
+        <div style="font-size:12.5px;color:var(--text-muted);line-height:1.85;max-width:780px;">الأفكار الخاطئة تحت الضغط تُسبّب أخطاء مالية حقيقية. أدوات CBT لتصحيحها لحظياً.</div>
+      </div>
+
+      <div class="card" style="margin-bottom:26px;padding:0;overflow:hidden;">
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th class="situation-col" style="width:24%;">الضغط</th>
+              <th class="wrong-col" style="width:38%;">الفكرة الآلية (خاطئة)</th>
+              <th class="right-col" style="width:38%;">إعادة التأطير (CBT)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="situation">طابور طويل</td>
+              <td class="wrong">«يجب أن أتسرّع أو سيغضبون» — فأُخطئ في العدّ.</td>
+              <td class="right">«السرعة مع الدقة. خطأ واحد = 10 دقائق تحقيق. بطء بسيط = خطأ صفر.»</td>
+            </tr>
+            <tr>
+              <td class="situation">عميل متحرّش بالأرقام</td>
+              <td class="wrong">«يعتقد أنني غبي — يجب أن أُثبت له.»</td>
+              <td class="right">«مهمتي تطبيق الإجراء. رأيه فيّ ليس متغيّراً في المعادلة.»</td>
+            </tr>
+            <tr>
+              <td class="situation">مشرف يراقب</td>
+              <td class="wrong">«يراقبني لأنه لا يثق بي.»</td>
+              <td class="right">«يراقب لأن هذا دوره. إن كنت أتّبع الإجراء، فلا شيء يُقلقني.»</td>
+            </tr>
+            <tr>
+              <td class="situation">فرق صغير (5 ر.س)</td>
+              <td class="wrong">«مبلغ صغير، سأُتمّه من جيبي.»</td>
+              <td class="right">«حتى ريال واحد = مؤشر نظام. توثيق الفرق = حماية للجميع.»</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- BLOCK Q5: Dilemma Lab — Accounting Ethics -->
+      <div style="margin:28px 0 14px;">
+        <span class="ql-eyebrow"><span class="dot"></span>DILEMMA LAB · HIGH-STAKES SIM</span>
+        <div style="font-size:20px;font-weight:900;color:var(--text);letter-spacing:-0.3px;">ELITE BLOCK — معضلات المحاسب الأخلاقية</div>
+      </div>
+
+      <div class="ql-glass" style="padding:22px 24px;margin-bottom:20px;">
+        <div style="font-size:13px;font-weight:800;color:var(--text);margin-bottom:6px;">🚨 السيناريو #1 — المدير المالي يطلب «تأجيل مصروف» 3 أشهر</div>
+        <div style="font-size:12.5px;color:var(--text-muted);line-height:1.85;">لتحقيق ربع قوي قبل طرح السهم. يقول «قانوني، مجرد توقيت».</div>
+        <div class="ql-dilemma">
+          <div class="ql-dilemma-opt good"><span class="lvl">جيد</span><div class="hd">ترفض وتشرح المعيار</div><div class="bd">أخلاقي لكن قد يُسبّب صراعاً. «مبدأ المقابلة — المصروف يتبع الإيراد.» — موقف سليم، قد يُكلّف مسيرتك.</div></div>
+          <div class="ql-dilemma-opt pro"><span class="lvl">احترافي</span><div class="hd">ترفض + توثّق + تُحيل للمدقق الخارجي</div><div class="bd">«لا أستطيع المعالجة بهذه الصورة. أرشّح اجتماعاً مع المدقق الخارجي لإيجاد معالجة شرعية.» ثم توثّق بإيميل رسمي. تحمي الشركة من غرامات + تحمي نفسك قانونياً (Whistleblower).</div></div>
+          <div class="ql-dilemma-opt bad"><span class="lvl">كارثي</span><div class="hd">توافق «لأنها مجرد 3 أشهر»</div><div class="bd">هذا Accounting Fraud. SOX/اللوائح السعودية تُعاقب المنفّذ. شهادتك تُسحب، سجل جنائي، ممنوع من المالية للأبد.</div></div>
+        </div>
+      </div>
+
+      <div class="ql-glass" style="padding:22px 24px;margin-bottom:20px;">
+        <div style="font-size:13px;font-weight:800;color:var(--text);margin-bottom:6px;">🚨 السيناريو #2 — اكتشفت اختلاساً بـ 50K من زميل مقرّب</div>
+        <div style="font-size:12.5px;color:var(--text-muted);line-height:1.85;">زوج زميلتك ظروفه صعبة. الاحتيال موثّق. هي تعترف وتعد بالإرجاع.</div>
+        <div class="ql-dilemma">
+          <div class="ql-dilemma-opt good"><span class="lvl">جيد</span><div class="hd">تعطيها أسبوعاً لتُبلّغ بنفسها</div><div class="bd">إنساني. لكن إن لم تُبلّغ وعُلِم لاحقاً — أصبحت مشاركاً بالإخفاء.</div></div>
+          <div class="ql-dilemma-opt pro"><span class="lvl">احترافي</span><div class="hd">إبلاغ فوري + توثيق + لا مواجهة شخصية</div><div class="bd">«اكتشافي يُلزمني بالإبلاغ فوراً. التحقيق سيجري بشكل نظامي. أنا لا أحاكم — أُطبّق الإجراء.» — واجب مهني لا خيار شخصي.</div></div>
+          <div class="ql-dilemma-opt bad"><span class="lvl">كارثي</span><div class="hd">تُساعدها في «تغطية» المبلغ</div><div class="bd">أنت الآن شريك. عند الاكتشاف (وسيحدث) — أنتما معاً في القفص.</div></div>
+        </div>
+      </div>
+
+      <div class="ql-glass" style="padding:22px 24px;margin-bottom:20px;">
+        <div style="font-size:13px;font-weight:800;color:var(--text);margin-bottom:6px;">🚨 السيناريو #3 — المدقق الخارجي يطلب «تعديل بسيط» لتمرير التقرير</div>
+        <div style="font-size:12.5px;color:var(--text-muted);line-height:1.85;">يلمّح أن «التعديل الصغير» يُسرّع عمله، وقد يعود بعلاقة طويلة معك.</div>
+        <div class="ql-dilemma">
+          <div class="ql-dilemma-opt good"><span class="lvl">جيد</span><div class="hd">ترفض بأدب وتحتفظ بالمسافة</div><div class="bd">سليم لكن لا يُعالج التهديد الأكبر — هذا المدقق قد يفعلها مع محاسب آخر.</div></div>
+          <div class="ql-dilemma-opt pro"><span class="lvl">احترافي</span><div class="hd">ترفض + توثّق + تُبلّغ لجنة المراجعة</div><div class="bd">«هذا خارج حدود استقلالية المراجعة. أرفع الأمر للجنة المراجعة وربما SOCPA.» — استقلالية المدقق حجر الأساس.</div></div>
+          <div class="ql-dilemma-opt bad"><span class="lvl">كارثي</span><div class="hd">توافق لتسهيل العلاقة</div><div class="bd">تهريب تقرير مدقق = غش صريح. إبطال التقرير، غرامات بالملايين، فقدان الاعتماد، عقوبات جنائية.</div></div>
         </div>
       </div>
 
@@ -10560,7 +11868,108 @@
       ],
       expert_move: 'تقنية Total Compensation Reframe: حوّل المقارنة من الراتب للحزمة الكاملة.',
       principle: 'مبدأ Ultimatum Reframing: التهديد بالاستقالة في 70% من الحالات صرخة للاعتراف لا بحث حقيقي عن بديل.'
+    },
+
+    // ─────────────────────────────────────────────
+    //  ELITE DILEMMAS · Quantum Leap v12.2
+    //  Programming & Accounting (Good / Pro / Catastrophic)
+    // ─────────────────────────────────────────────
+
+    prog_01: {
+      id: 'prog_01', category: 'programming', title: 'Bug في Production والمدير يضغط', difficulty: 5,
+      setup: 'خلل حرج في نظام الدفع. العملاء لا يستطيعون إكمال الطلبات. المدير يصرخ في الاجتماع: «أصلحه الآن، أي شيء!»',
+      dialogue_opener: 'ما هذا؟! أصلحه في 10 دقائق مهما كان! لا وقت للتفكير!',
+      psychological_context: 'Production Crisis — الضغط يدفع لقرارات سريعة خاطئة. الاحترافية هي الحفاظ على الـ methodology حتى تحت الضغط — لأن الخطأ تحت الضغط يُضاعف الأزمة.',
+      choices: [
+        { text: 'أُعدّل مباشرة على الـ production server بدون testing.', score: 0, feedback: 'كارثة. قد تُضيف bug أكبر وتفقد audit trail. قرار هاوٍ تحت الضغط.', consequence: '[التعديل يكسر endpoint آخر — أزمة داخل أزمة. كل المستخدمين معطّلون الآن.]' },
+        { text: 'أُعلن "يحتاج وقتاً" وأنتظر حتى يهدأ الفريق.', score: 15, feedback: 'احترافي تقنياً لكن بارد إدارياً. لم تُقدّم شيئاً فورياً.', consequence: 'المدير: «وقت؟! كل دقيقة نخسر 5000$!»' },
+        { text: 'أُفعّل rollback للنسخة السابقة + أفتح incident channel + أُبلغ الـ status page.', score: 100, feedback: 'الاحترافي: rollback الآن (3 دقائق) يُوقف النزيف، ثم root cause analysis بهدوء. الشفافية في status page تحمي السمعة.', consequence: '[النظام يعود خلال 4 دقائق. المدير يهدأ. تستطيع تشخيص الـ root cause بهدوء.]' },
+        { text: 'أبحث عن الخطأ في logs وأُصلح بأسرع ما يمكن.', score: 40, feedback: 'صحيح في موقف أصغر — لكن كل دقيقة بحث = فقدان إيرادات. rollback يجب أن يسبق التحقيق.', consequence: '[بعد 20 دقيقة اكتشفت الخطأ — لكن خسرت 100K$ أثناء البحث.]' }
+      ],
+      expert_move: 'قاعدة Incident Response: Revert First, Debug Second. لا تُشخّص على جسد نازف — أوقف النزيف ثم افحص.',
+      principle: 'مبدأ MTTR (Mean Time To Recovery): قياس الاحتراف ليس في عدم وقوع الأزمة — بل في سرعة التعافي. rollback + incident playbook = المحترف.'
+    },
+
+    prog_02: {
+      id: 'prog_02', category: 'programming', title: 'زميل يرفع PR بكود مكسور + تهديد بـ «التسليم غداً»', difficulty: 4,
+      setup: 'زميلك رفع PR فيه 3 مشاكل جوهرية: hardcoded secrets، لا توجد tests، منطق خاطئ في edge cases. يضغط للموافقة «لأن التسليم غداً».',
+      dialogue_opener: 'ياخي وقّع الـ PR — التسليم غداً، تقدر تُصلحها لاحقاً.',
+      psychological_context: 'Pressure to Approve — الموافقة تحت الضغط تُنشئ سابقة. الرفض الحاد يُدمّر العلاقة. المطلوب: جسر بين الدقة والعلاقة.',
+      choices: [
+        { text: 'أُوافق صامتاً لتجنّب المواجهة — «نُصلحها الأسبوع القادم».', score: 0, feedback: 'الـ secret يُسرَّب في repo. عند الاكتشاف: اسمك على الـ approval. مسؤولية قانونية حقيقية.', consequence: '[بعد أسبوعين: اختراق. فريق الأمن يراجع logs. اسمك في كل خطوة.]' },
+        { text: 'أرفض الـ PR بتعليق واحد: «مرفوض، أعد العمل».', score: 20, feedback: 'مهني لكن بارد جداً — يُدمّر العلاقة ولا يُساعد زميلك على التعلّم.', consequence: '[زميلك يُبلغ المدير أنك «تُعرقل التسليم». الأزمة أكبر.]' },
+        { text: 'أرفض + أقترح حلولاً محددة + أعرض مساعدة تقنية لمدة ساعة الآن لحلّ الثلاثة معاً.', score: 100, feedback: 'المطلوب: (1) Secret → env var، (2) Tests للمنطق الحرج، (3) Edge case fix. «لنجلس ساعة الآن ونُنجزها معاً.» — دقة + علاقة + إنجاز.', consequence: '[بعد ساعة: PR نظيف، تسليم في الموعد، زميلك تعلّم، والعلاقة أقوى.]' },
+        { text: 'أقبل جزئياً — أطلب إصلاح الـ secrets فقط وأُأجّل الباقي.', score: 55, feedback: 'حلّ وسط معقول لكنه خطير. الـ tests الناقصة في منطق حرج = bugs قادمة. دقة جزئية ليست دقة.', consequence: '[بعد يومين: bug في edge case يُكلّف العميل 10K$.]' }
+      ],
+      expert_move: 'قاعدة Code Review Ethics: الرفض بدون اقتراح = عرقلة. الاقتراح مع المساعدة = قيادة.',
+      principle: 'مبدأ Shared Ownership: كل PR توافق عليه هو PR أنت مسؤول عنه أيضاً. وقّع بضمير.'
+    },
+
+    prog_03: {
+      id: 'prog_03', category: 'programming', title: 'CTO يطلب «تخطّي الـ tests لتسريع التسليم»', difficulty: 5,
+      setup: 'شركة ناشئة تُعاني مالياً. CTO يطلب تعطيل CI/CD والـ tests مؤقتاً لشحن feature عاجلة للمستثمرين. «نُعيدها بعد التمويل».',
+      dialogue_opener: 'عطّل الـ tests هذا الأسبوع فقط. المستثمرون ينتظرون. إذا ما أغلقنا الجولة — الشركة تنتهي.',
+      psychological_context: 'Survival Pressure — السياق يجعل القرار يبدو مبرراً. لكن تخطّي tests ليس توفير وقت — هو دين تقني بفائدة مركّبة.',
+      choices: [
+        { text: 'أنفّذ — البقاء أهم من المثالية.', score: 5, feedback: 'Feature تُشحن بـ bug كبير. المستثمرون يختبرونها = انسحاب الجولة. خسرت كليهما.', consequence: '[Demo للمستثمرين: payment crash. الجولة تُلغى. الشركة تنتهي أسوأ مما بدأت.]' },
+        { text: 'أرفض مبدئياً — «Tests ليست قابلة للتفاوض».', score: 30, feedback: 'موقف سليم أخلاقياً لكنه لا يُقدّم حلاً للأزمة الحقيقية. تبدو متعجرفاً في وقت حرج.', consequence: '[CTO: «إذن الشركة تموت بمبدأك؟» — موقف لا يرحم.]' },
+        { text: 'أُوافق على smoke tests فقط (10% من السرعة لكن 80% من الحماية) + أُوثّق القرار بإيميل للـ board.', score: 100, feedback: 'الاحترافي: تُعطي جزءاً من السرعة مع حفاظ على الحد الأدنى من الأمان. التوثيق يحميك ويحمي الشركة من قرارات لا تتحمّل عواقبها لاحقاً.', consequence: '[smoke tests تلتقط 2 bugs حرجة. Demo نجح. بعد الجولة: تُعاد الـ tests كاملة. تم الحفاظ على الشركة والمهنية.]' },
+        { text: 'أقترح تأجيل الـ demo أسبوعاً حتى تكتمل الـ tests.', score: 40, feedback: 'صحيح تقنياً لكنه يتجاهل أن قرار التأجيل ليس ملكك. اقتراح لا تُنفّذه الإدارة.', consequence: '[CTO يرفض: «لا نملك أسبوعاً.» تعود للنقطة الأولى.]' }
+      ],
+      expert_move: 'قاعدة Pragmatic Safety: لا تقبل «كل الأمان» ولا «صفر أمان». ابنِ طيف خيارات بينهما.',
+      principle: 'مبدأ Engineering Leadership: الهندسة تحت الضغط ليست رفض كل التنازلات — بل إدارتها بحكمة وتوثيقها بشفافية.'
+    },
+
+    acct_d1: {
+      id: 'acct_d1', category: 'accounting', title: 'اكتشفت أن رقم المبيعات في التقرير خاطئ — قبل 10 دقائق من اجتماع المساهمين', difficulty: 5,
+      setup: 'راجعت تقريراً سيُعرض على المساهمين بعد 10 دقائق. اكتشفت أن رقم الإيرادات مُبالَغ فيه بـ 2.3M بسبب خطأ في صيغة Excel.',
+      dialogue_opener: '(أنت وحدك أمام الشاشة. التقرير مُرسَل. الاجتماع يبدأ خلال دقائق.)',
+      psychological_context: 'Time Pressure + Reputation Risk — الصمت قد يُنجّيك لحظياً لكنه يُصبح احتيالاً إذا عُلم لاحقاً. الإبلاغ يُسبّب إحراجاً لحظياً لكنه يحمي كل شيء.',
+      choices: [
+        { text: 'أصمت — سأُصحّحه في التقرير القادم.', score: 0, feedback: 'الأرقام المعلنة للمساهمين قانونياً ملزمة. الصمت = مخالفة إفصاح + احتمال ملاحقة جنائية عند الكشف.', consequence: '[بعد 3 أشهر: المدقق الداخلي يكتشف. تحقيق. فصل. سجل مهني مدمّر.]' },
+        { text: 'أُرسل إيميلاً طارئاً للمدير المالي فقط قبل الاجتماع.', score: 60, feedback: 'خطوة صحيحة لكنها ناقصة. المدير المالي وحده لا يستطيع تأخير اجتماع المساهمين. تحتاج تصعيداً أوسع.', consequence: '[المدير المالي: «ما في وقت — سنُصحّحه لاحقاً.» — ورطة أكبر.]' },
+        { text: 'أتصل فوراً بالمدير المالي + رئيس لجنة المراجعة + أُرسل إيميلاً موثّقاً + أقترح تأجيل العرض 30 دقيقة للتصحيح.', score: 100, feedback: 'الاحترافي: تصعيد متعدد الطبقات + توثيق + حل عملي. 30 دقيقة إحراج أفضل من فضيحة مليونية. المساهمون يُقدّرون الشفافية.', consequence: '[تأجيل 25 دقيقة. تصحيح شفاف. المساهمون يشكرون الدقة. ثقتك ترتفع.]' },
+        { text: 'أُصلح الرقم وأُعيد طباعة التقرير قبل الاجتماع دون إخبار أحد.', score: 10, feedback: 'تزوير نسخ. إذا قارن أحد النسخة الإلكترونية بالورقية = كارثة. «إصلاح صامت» في الأرقام = جريمة.', consequence: '[المدير المالي يلاحظ اختلاف النسخ — يطلب تفسيراً فورياً أمام الجميع.]' }
+      ],
+      expert_move: 'قاعدة Immediate Transparency: في المحاسبة، الخطأ المُكتَشف يُعلَن فوراً. التأخير يُحوّل الخطأ إلى احتيال.',
+      principle: 'مبدأ Accountant Integrity: شهادتك المهنية تقوم على مبدأ واحد — الأرقام تُقال كما هي. من يُساوم على هذا يفقد المهنة.'
+    },
+
+    acct_d2: {
+      id: 'acct_d2', category: 'accounting', title: 'عميل VIP يطلب فاتورة «بدون ضريبة» مقابل عقد كبير', difficulty: 5,
+      setup: 'عميل صفقته 800K ر.س. يقول: «أريد فاتورة بدون VAT — أو أذهب لمنافس». الرفض يُكلّفك الصفقة. القبول = تهرّب ضريبي.',
+      dialogue_opener: 'اسمع — أبغى الفاتورة بدون ضريبة. مو مشكلة لك، مشكلتي معي. إذا ما تقدر، في كثير غيرك.',
+      psychological_context: 'Financial Pressure + Legal Risk — الإغراء مالي، العقوبة قانونية. كثير من المحاسبين يسقطون هنا لأن الحجة «العميل يتحمّل المسؤولية» تبدو مقنعة.',
+      choices: [
+        { text: 'أوافق — هو من يتحمّل المسؤولية أمام هيئة الضرائب.', score: 0, feedback: 'خطأ قانوني شائع. المُصدر للفاتورة مسؤول تضامنياً. عند التحقيق = غرامة 100% + سجل جنائي ضريبي لك.', consequence: '[بعد 8 أشهر: ZATCA يُدقّق العميل. فواتيرك المُلفّقة تظهر. تُقفل الشركة 3 أشهر + غرامة 1.6M.]' },
+        { text: 'أرفض بقوة — «مستحيل، هذا تهرّب».', score: 55, feedback: 'موقف سليم قانونياً لكن بارد تجارياً. تفقد الصفقة بدون محاولة إنقاذها.', consequence: '[العميل يذهب للمنافس. لكنك سليم قانونياً.]' },
+        { text: 'أرفض + أُقدّم بدائل شرعية: خصم تجاري موثّق يُعادل قيمة الضريبة، أو ترتيب شراكة رسمية تُغيّر الطبيعة الضريبية.', score: 100, feedback: 'الاحترافي: ترفض المخالفة + تحافظ على الصفقة بحلول شرعية. الخصم التجاري يُوثّق في العقد ويُخفض القيمة قبل الضريبة — قانوني 100%.', consequence: '[العميل يُفكّر: «أنت محاسب جيد فعلاً — لم تكذب وحلّيت.» — توقيع + علاقة طويلة.]' },
+        { text: 'أقترح تقسيم الصفقة على 3 فواتير صغيرة لتجنّب الحد الضريبي.', score: 5, feedback: 'احتيال ضريبي أكثر تعقيداً — يُعرف بـ "Invoice Splitting" وهو جريمة محددة في نظام VAT السعودي.', consequence: '[ZATCA يكشفه خلال التدقيق السنوي. عقوبات مُضاعفة لأنه «تحايل منظّم».]' }
+      ],
+      expert_move: 'قاعدة Legal Creativity: المحاسب المحترف لا يرفض فقط — يعرض الطريق القانوني الذي يحقّق هدف العميل المشروع.',
+      principle: 'مبدأ No Fraud For Any Client: لا توجد صفقة تستحق شهادتك المهنية وسجلك الجنائي.'
+    },
+
+    acct_d3: {
+      id: 'acct_d3', category: 'accounting', title: 'مدير المشتريات يُدخل فاتورة وهمية بمبلغ 5,000', difficulty: 4,
+      setup: 'أثناء مراجعة فواتير المورّدين، لاحظت فاتورة من مورّد جديد (عنوان سكني، سجل تجاري غير واضح، مبلغ 4,990 — تحت حد موافقة المدير). مدير المشتريات يُؤكّد «المورّد موثوق».',
+      dialogue_opener: 'خلاص هذا المورّد نتعامل معه من زمان، وقّع الفاتورة.',
+      psychological_context: 'Red Flag Convergence — 3 مؤشرات Benford/Fraud Triangle تظهر معاً: عنوان سكني + مبلغ تحت الحد + إصرار من المدير. هذا سيناريو Shell Company كلاسيكي.',
+      choices: [
+        { text: 'أُوقّع — المدير يعرف أكثر مني عن المورّدين.', score: 0, feedback: 'أنت الخط الأخير للدفاع. إذا ضيّعته = أصبحت جزءاً من الاحتيال قانونياً وإن لم تستفد.', consequence: '[بعد سنة: المدقق الخارجي يكشف. 12 فاتورة مشابهة. 60K مُختَلَسة. توقيعك على كلها.]' },
+        { text: 'أرفض علناً وأتهم المدير بالاحتيال.', score: 10, feedback: 'اتهام بلا دليل قانوني كافٍ = تشهير. حتى لو كنت محقاً، الطريقة خاطئة.', consequence: '[المدير يرفع شكوى على تشهير. تُفصل قبل اكتمال التحقيق.]' },
+        { text: 'أطلب وثائق إضافية (عقد مع المورّد، تسليم فعلي موثّق، TIN verification) + أُوثّق الطلب بإيميل رسمي + أُبلغ المدقق الداخلي بصمت.', score: 100, feedback: 'الاحترافي: لا تواجه، لا توقّع، لا تتهم — استخدم الإجراء. «الوثائق الناقصة» حجة محايدة تكشف الاحتيال دون اتهام. التوثيق يحميك. المدقق الداخلي يُكمل التحقيق.', consequence: '[المدقق الداخلي يكتشف 12 فاتورة مشابهة. تحقيق رسمي. تُكافَأ كـ"خط دفاع ذكي". المدير يُفصل.]' },
+        { text: 'أوقّع لكن أُخبر المدقق لاحقاً.', score: 20, feedback: 'التوقيع بعد علمك بالمؤشرات = تواطؤ. الإبلاغ لا يُلغي التوقيع.', consequence: '[التحقيق يكشف أنك علمت ووقّعت. مسؤولية تضامنية.]' }
+      ],
+      expert_move: 'تقنية Procedural Firewall: طلب الوثائق المفقودة = أداة اكتشاف الاحتيال دون اتهام مباشر.',
+      principle: 'مبدأ Four-Eyes Principle: المحاسب الذي يرى red flags ويوقّع = لم يعد محاسباً. الشك المُوثَّق = واجب، ليس خياناً للمدير.'
     }
+  };
+
+  // ─── Elite Dilemma Category Labels (Quantum Leap v12.2)
+  window.QL_ELITE_CAT_LABELS = {
+    programming: '💻 برمجة نخبوية',
+    accounting:  '🧮 محاسبة احترافية'
   };
 
   // ── Engine State ── with localStorage persistence
@@ -10620,7 +12029,7 @@
     const allScen = Object.values(SCENARIOS);
     const filtered = simState.filterCat === 'all' ? allScen : allScen.filter(s => s.category === simState.filterCat);
 
-    const catLabels = { callcenter:'📞 كول سنتر', sales:'💼 مبيعات', social:'📱 سوشيال ميديا', negotiation:'💼 تفاوض وظيفي', account:'🤝 أكونت منجر', repair:'🔧 مركز الصيانة' };
+    const catLabels = { callcenter:'📞 كول سنتر', sales:'💼 مبيعات', social:'📱 سوشيال ميديا', negotiation:'💼 تفاوض وظيفي', account:'🤝 أكونت منجر', repair:'🔧 مركز الصيانة', programming:'💻 برمجة نخبوية', accounting:'🧮 محاسبة احترافية' };
     const diffLabels = [,'سهل','متوسط','متوسط','صعب','خبير'];
     const diffColors = [,'green','yellow','yellow','red','red'];
 
@@ -10695,7 +12104,7 @@
     const sc  = SCENARIOS[sid];
     if (!sc) return;
 
-    const catLabels = { callcenter:'📞 كول سنتر', sales:'💼 مبيعات', social:'📱 سوشيال ميديا', negotiation:'💼 تفاوض وظيفي', account:'🤝 أكونت منجر', repair:'🔧 مركز الصيانة' };
+    const catLabels = { callcenter:'📞 كول سنتر', sales:'💼 مبيعات', social:'📱 سوشيال ميديا', negotiation:'💼 تفاوض وظيفي', account:'🤝 أكونت منجر', repair:'🔧 مركز الصيانة', programming:'💻 برمجة نخبوية', accounting:'🧮 محاسبة احترافية' };
     const diffLabels = [,'سهل','متوسط','متوسط','صعب','خبير'];
     const diffColors = [,'green','yellow','yellow','red','red'];
 
